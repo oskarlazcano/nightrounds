@@ -1,0 +1,112 @@
+---
+import InquiryForm from '../components/InquiryForm.astro';
+import PageHero from '../components/PageHero.astro';
+import Base from '../layouts/Base.astro';
+import { projectReviewHref } from '../data/site';
+
+// Public preview only. The full one-page PDF stays private and off every public path (spec page 6).
+const preview = [
+  { id: 'L-01', status: 'Complete', note: 'Evidence of both agreed actions.' },
+  { id: 'L-02', status: 'Reopen', note: 'Closed ticket lacks a session-revocation record.' },
+  { id: 'L-03', status: 'Scheduled', note: 'Departure takes effect later.' },
+];
+---
+
+<Base
+  title="White-label Microsoft 365 projects for IT providers | NightRounds"
+  description="Bring us a Windows device or identity project your team needs help delivering. You own the client relationship; we return a handoff your engineer can verify."
+>
+  <PageHero
+    eyebrow="For IT providers"
+    title="Microsoft 365 delivery under your brand."
+    lede="Bring us a Windows device or identity project that your team needs help delivering. We agree on scope, work through your authorized contacts and return a handoff your engineer can verify."
+  >
+    <a class="btn btn-primary" href={projectReviewHref({ relationship: 'provider' })}>Discuss a partner project</a>
+    <a class="btn btn-secondary" href="#request">Request the private sample</a>
+  </PageHero>
+
+  <section class="section light">
+    <div class="wrap grid grid-2">
+      <div class="panel">
+        <span class="eyebrow">White-label projects</span>
+        <h2>What we can deliver with you</h2>
+        <p>
+          We can help with Intune enrollment and policy pilots, Entra access workflows, or a three-case offboarding
+          evidence check in one tenant.
+        </p>
+        <a href={projectReviewHref({ relationship: 'provider' })}>Discuss a partner project</a>
+      </div>
+      <div class="panel">
+        <span class="eyebrow">Partner protection</span>
+        <h2>Your client stays yours</h2>
+        <p>
+          You own the client relationship. We never solicit your clients. We contact a client for delivery only on your
+          written instruction.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light tight">
+    <div class="wrap">
+      <div class="panel">
+        <span class="eyebrow">Fictional example</span>
+        <h2>Employee departure evidence check</h2>
+        <p class="muted">
+          A preview of the one-page sample. Three fictional departures, checked for a sign-in block and a session
+          revocation request.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Fictional departure cases and their status</caption>
+            <thead>
+              <tr><th scope="col">Case</th><th scope="col">Status</th><th scope="col">Finding</th></tr>
+            </thead>
+            <tbody>
+              {
+                preview.map((p) => (
+                  <tr>
+                    <th scope="row">{p.id}</th>
+                    <td>{p.status}</td>
+                    <td>{p.note}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">The full sample is sent privately to the requesting provider after review.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="request">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Request</span>
+        <h2>Request the private sample</h2>
+        <p class="muted">
+          A reviewer sends the one-page fictional example to your work email after review. No mailing list, no onward
+          contact.
+        </p>
+      </div>
+      <InquiryForm intent="sample" submitLabel="Request the private sample" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .panel a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+  }
+  .panel h2 {
+    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  }
+  .small {
+    font-size: 0.9375rem;
+    margin: 16px 0 0;
+  }
+</style>

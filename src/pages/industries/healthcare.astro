@@ -1,0 +1,54 @@
+---
+import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import Base from '../../layouts/Base.astro';
+import { projectReviewHref } from '../../data/site';
+---
+
+<Base
+  title="Microsoft 365 and Windows device handoffs for healthcare IT | NightRounds"
+  description="Shared workstations, shift changes and staff departures all need an accountable handoff. We help healthcare IT teams review Windows devices and Microsoft 365 access."
+>
+  <PageHero
+    eyebrow="Healthcare"
+    title="Keep the next IT handoff clear."
+    lede="Shared workstations, shift changes and staff departures all need an accountable handoff. We help your IT team review Windows device settings and Microsoft 365 access, then document what changed."
+  >
+    <a class="btn btn-primary" href={projectReviewHref()}>Request a project review</a>
+    <a class="btn btn-secondary" href="/partners/">For IT providers</a>
+  </PageHero>
+
+  <section class="section light">
+    <div class="wrap grid grid-3">
+      <div class="panel">
+        <h2 class="h">Shared workstations</h2>
+        <p class="muted">Review how shared Windows devices are enrolled and configured in Intune.</p>
+        <a href="/services/endpoint-management/">Endpoint management &amp; security</a>
+      </div>
+      <div class="panel">
+        <h2 class="h">Staff changes</h2>
+        <p class="muted">Trace onboarding and offboarding from request to approval and completion.</p>
+        <a href="/services/identity-access/">Identity &amp; access</a>
+      </div>
+      <div class="panel">
+        <h2 class="h">Request workflows</h2>
+        <p class="muted">Repair a Jira Cloud automation rule that routes approvals the wrong way.</p>
+        <a href="/jira-repair/">Jira workflow automation</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .h {
+    font-size: 1.3rem;
+  }
+  .panel a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+  }
+</style>

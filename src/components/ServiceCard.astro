@@ -1,108 +1,81 @@
 ---
-import { formatPrice, type Service } from '../data/site';
+import type { Service } from '../data/site';
 import Icon from './Icon.astro';
 
 interface Props {
   service: Service;
-  showPrice?: boolean;
+  index: number;
 }
-const { service, showPrice = true } = Astro.props;
+const { service, index } = Astro.props;
 ---
 
-<article class="card service">
+<article class="card">
+  <span class="num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
   <span class="icon"><Icon name={service.icon} size={26} /></span>
-  <h3>
-    {service.href ? <a href={service.href}>{service.name}</a> : service.name}
-  </h3>
-  <p>{service.short}</p>
-  <footer>
-    {
-      showPrice && (
-        <p class="price">
-          <span class="type">{service.type}</span>
-          {formatPrice(service.price)}
-        </p>
-      )
-    }
-    {service.href && <span class="more" aria-hidden="true">Details <Icon name="arrow" size={18} /></span>}
-  </footer>
+  <div class="body">
+    <h3>{service.name}</h3>
+    <p class="muted">{service.problem}</p>
+    <a href={service.href}>{service.cta}<span class="sr-only">: {service.name}</span></a>
+  </div>
 </article>
 
 <style>
-  .service {
+  .card {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 16px;
+    padding: 22px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line-dark);
+    background: var(--ink-2);
   }
-  .service:has(h3 a):hover {
-    border-color: color-mix(in srgb, var(--anchor) 40%, var(--line));
-    box-shadow: var(--shadow);
+  .card:hover {
+    border-color: var(--on-ink-muted);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .service:has(h3 a):hover {
-      transform: translateY(-2px);
-    }
+  .num {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--on-ink-muted);
+    font-variant-numeric: tabular-nums;
   }
   .icon {
-    display: inline-grid;
+    display: grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    background: var(--anchor-soft);
-    color: var(--anchor);
-    margin-bottom: 20px;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--ink-3);
+    color: var(--coral);
   }
-  h3 a {
-    color: inherit;
-    text-decoration: none;
+  h3 {
+    margin: 2px 0 6px;
+    padding-right: 28px;
   }
-  /* Whole card is clickable via the heading link */
-  h3 a::after {
+  p {
+    margin: 0 0 10px;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+  }
+  /* Whole card clickable through its single link. */
+  a::after {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: inherit;
   }
-  h3 a:focus-visible {
+  a:focus-visible {
     outline: none;
   }
-  .service:has(h3 a:focus-visible) {
-    outline: 3px solid var(--focus);
+  .card:has(a:focus-visible) {
+    outline: 3px solid var(--focus-dark);
     outline-offset: 3px;
-  }
-  p {
-    color: var(--muted);
-  }
-  footer {
-    margin-top: auto;
-    padding-top: 12px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: 12px;
-    border-top: 1px solid var(--line);
-  }
-  .price {
-    margin: 12px 0 0;
-    font-weight: 700;
-    color: var(--text);
-    font-size: 0.9375rem;
-  }
-  .type {
-    display: block;
-    font-weight: 500;
-    color: var(--muted);
-    font-size: 0.875rem;
-  }
-  .more {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 700;
-    color: var(--anchor);
-    font-size: 0.9375rem;
   }
 </style>

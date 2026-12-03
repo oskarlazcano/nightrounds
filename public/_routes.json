@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "include": [
+    "/api/*",
+    "/services/after-hours-help-desk*",
+    "/services/managed-it-security*",
+    "/services/hipaa-security-program*",
+    "/blog",
+    "/blog/*",
+    "/rss.xml",
+    "/checklist",
+    "/checklist/*",
+    "/downloads/*"
+  ],
+  "exclude": []
+}

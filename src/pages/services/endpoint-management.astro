@@ -1,0 +1,27 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import { projectReviewHref } from '../../data/site';
+---
+
+<ServiceLayout
+  title="Windows endpoint management and security with Intune | NightRounds"
+  description="Get your Windows devices under control. We review Intune enrollment, device configuration and update settings, then agree a change your team can test."
+  eyebrow="Endpoint management & security"
+  heading="Get your Windows devices under control."
+  lede="When a laptop misses a policy, someone has to work out why. We review enrollment, device configuration and update settings in Intune, then agree on a change your team can test."
+  rows={[
+    {
+      label: 'First purchase',
+      body: 'Start with a device management review. We agree on one group of Windows devices and the policies to examine. You receive a gap list, priorities and a proposed pilot.',
+    },
+    {
+      label: 'Pilot & handoff',
+      body: 'Your admin approves the test group and change window. We document the configuration, pilot results, exceptions and rollback steps before a broader rollout.',
+    },
+    {
+      label: 'If a provider manages your tenant',
+      body: 'We work through that provider.',
+    },
+  ]}
+  action={{ href: projectReviewHref({ service: 'endpoint' }), label: 'Request a project review' }}
+/>

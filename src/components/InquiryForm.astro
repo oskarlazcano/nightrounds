@@ -1,0 +1,497 @@
+---
+/**
+ * One component for the three intake paths (spec pages 8 and 9):
+ * project review, Jira repair and partner sample.
+ */
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  intent: 'project' | 'jira' | 'sample';
+  submitLabel: string;
+}
+const { intent, submitLabel } = Astro.props;
+const id = `f-${intent}`;
+const answers = [
+  { value: 'yes', label: 'Yes' },
+  { value: 'no', label: 'No' },
+  { value: 'unsure', label: 'Unsure' },
+];
+---
+
+<div class="intake light" data-intent={intent}>
+  <div class="notice outage" role="note">
+    <Icon name="alert" size={20} />
+    <p>{site.forms.outageNotice}</p>
+  </div>
+
+  <!-- Static, script-independent fallback. Always visible. -->
+  <p class="email-fallback">
+    Prefer email?
+    {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span class="muted">Our business email is published before launch.</span>}
+  </p>
+  <noscript>
+    <p class="notice"><strong>This form needs JavaScript.</strong> Turn on scripts to use it, or email us instead.</p>
+  </noscript>
+
+  <!--
+    Hidden until the script runs, and the script owns submission, so a visitor
+    without scripts can never post the form to the page or origin root.
+  -->
+  <form id={id} class="form" hidden novalidate data-email={site.email ?? ''} data-endpoint={site.forms.endpoint}>
+    <input type="hidden" name="intent" value={intent} />
+    <div class="hp" aria-hidden="true">
+      <label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <label for={`${id}-name`}>Your name <span class="req">required</span></label>
+        <input id={`${id}-name`} name="name" type="text" autocomplete="name" required maxlength="120" />
+      </div>
+      <div class="field">
+        <label for={`${id}-email`}>Work email <span class="req">required</span></label>
+        <input id={`${id}-email`} name="email" type="email" autocomplete="email" required maxlength="200" />
+      </div>
+      <div class="field wide">
+        <label for={`${id}-organization`}>Organization <span class="req">required</span></label>
+        <input id={`${id}-organization`} name="organization" type="text" autocomplete="organization" required maxlength="160" />
+      </div>
+
+      {
+        intent === 'project' && (
+          <>
+            <fieldset class="field wide" data-field="service">
+              <legend>Service area <span class="req">required</span></legend>
+              <div class="choices">
+                <label><input type="radio" name="service" value="endpoint" required /> Endpoint management &amp; security</label>
+                <label><input type="radio" name="service" value="identity" /> Identity &amp; access</label>
+                <label><input type="radio" name="service" value="both" /> Both or unsure</label>
+              </div>
+            </fieldset>
+            <fieldset class="field wide" data-field="relationship">
+              <legend>Buyer relationship <span class="req">required</span></legend>
+              <div class="choices">
+                <label><input type="radio" name="relationship" value="internal" required /> Internal IT or business</label>
+                <label><input type="radio" name="relationship" value="provider" /> IT service provider</label>
+              </div>
+            </fieldset>
+            <fieldset class="field wide" data-field="incumbent">
+              <legend>
+                Does another IT provider manage the Microsoft 365 tenant? <span class="req">required</span>
+              </legend>
+              <p class="hint">If you are a provider asking about a client, answer for that client’s tenant.</p>
+              <div class="choices row">
+                {answers.map((a, i) => <label><input type="radio" name="incumbent" value={a.value} required={i === 0} /> {a.label}</label>)}
+              </div>
+            </fieldset>
+            <div class="field wide">
+              <label for={`${id}-review`}>What would you like us to review? <span class="req">required</span></label>
+              <textarea id={`${id}-review`} name="review" rows="5" required maxlength="2000" aria-describedby={`${id}-privacy`} />
+            </div>
+          </>
+        )
+      }
+
+      {
+        intent === 'jira' && (
+          <>
+            <div class="field wide">
+              <label for={`${id}-role`}>Your role <span class="req">required</span></label>
+              <input id={`${id}-role`} name="role" type="text" required maxlength="120" />
+            </div>
+            <div class="field wide">
+              <label for={`${id}-summary`}>Issue summary <span class="req">required</span></label>
+              <textarea id={`${id}-summary`} name="summary" rows="4" required maxlength="2000" aria-describedby={`${id}-privacy`} />
+            </div>
+            <fieldset class="field wide" data-field="oneRule">
+              <legend>Is the problem in one Jira Cloud automation rule? <span class="req">required</span></legend>
+              <div class="choices row">
+                {answers.map((a, i) => <label><input type="radio" name="oneRule" value={a.value} required={i === 0} /> {a.label}</label>)}
+              </div>
+            </fieldset>
+            <fieldset class="field wide" data-field="adminCanShare">
+              <legend>
+                Can a global Jira administrator share the sanitized rule and rerun the tests? <span class="req">required</span>
+              </legend>
+              <div class="choices row">
+                {answers.map((a, i) => <label><input type="radio" name="adminCanShare" value={a.value} required={i === 0} /> {a.label}</label>)}
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for={`${id}-deadline`}>Deadline <span class="opt">optional</span></label>
+              <input id={`${id}-deadline`} name="deadline" type="date" />
+            </div>
+          </>
+        )
+      }
+
+      {
+        intent === 'sample' && (
+          <>
+            <fieldset class="field wide" data-field="isProvider">
+              <legend>Are you an IT provider? <span class="req">required</span></legend>
+              <div class="choices row">
+                {answers.map((a, i) => <label><input type="radio" name="isProvider" value={a.value} required={i === 0} /> {a.label}</label>)}
+              </div>
+            </fieldset>
+            <div class="field wide">
+              <label class="check">
+                <input type="checkbox" name="clientWork" aria-controls={`${id}-client`} aria-expanded="false" /> I also want to discuss work for a client or tenant.
+              </label>
+            </div>
+            <fieldset class="field wide" id={`${id}-client`} data-field="clientProvider" hidden>
+              <legend>Does a provider already manage that client or tenant? <span class="req">required</span></legend>
+              <div class="choices row">
+                {answers.map((a) => <label><input type="radio" name="clientProvider" value={a.value} /> {a.label}</label>)}
+              </div>
+            </fieldset>
+          </>
+        )
+      }
+    </div>
+
+    {site.forms.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={site.forms.turnstileSiteKey} />}
+
+    <p class="privacy" id={`${id}-privacy`}>
+      <Icon name="shield" size={18} />
+      <span>{site.forms.privacyNote} Do not include credentials, exports, employee records or patient information.</span>
+    </p>
+
+    <div class="submit-row">
+      <button class="btn btn-primary" type="submit">{submitLabel}</button>
+      <a href="/privacy/">How we use your information</a>
+    </div>
+
+    <div class="status" role="status" aria-live="polite" tabindex="-1"></div>
+  </form>
+</div>
+
+{site.forms.turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />}
+
+<script>
+  import { REFERENCE, validate } from '../lib/intake.js';
+
+  const TIMEOUT_MS = 15000;
+  const PRESELECT: Record<string, string[]> = {
+    service: ['endpoint', 'identity', 'both'],
+    relationship: ['internal', 'provider'],
+  };
+
+  for (const wrap of document.querySelectorAll<HTMLElement>('.intake')) {
+    const form = wrap.querySelector<HTMLFormElement>('form')!;
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const email = form.dataset.email;
+    const emailLink = email ? `<a href="mailto:${email}">email us at ${email}</a>` : 'email us';
+    let key = crypto.randomUUID();
+    let inFlight = false;
+
+    form.hidden = false;
+
+    // Preselect allowlisted values from known service links; visitors can still change them.
+    if (wrap.dataset.intent === 'project') {
+      const params = new URLSearchParams(location.search);
+      for (const [name, allowed] of Object.entries(PRESELECT)) {
+        const v = params.get(name);
+        if (v && allowed.includes(v)) {
+          const radio = form.querySelector<HTMLInputElement>(`input[name="${name}"][value="${v}"]`);
+          if (radio) radio.checked = true;
+        }
+      }
+    }
+
+    // Partner sample: conditional tenant question.
+    const clientWork = form.querySelector<HTMLInputElement>('input[name="clientWork"]');
+    clientWork?.addEventListener('change', () => {
+      const group = document.getElementById(clientWork.getAttribute('aria-controls')!)!;
+      group.hidden = !clientWork.checked;
+      clientWork.setAttribute('aria-expanded', String(clientWork.checked));
+      if (!clientWork.checked) group.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.checked = false));
+    });
+
+    const values = () => {
+      const data: Record<string, string> = {};
+      for (const [k, v] of new FormData(form)) if (typeof v === 'string') data[k] = v;
+      return data;
+    };
+
+    function target(name: string): HTMLElement | null {
+      return form.querySelector(`[data-field="${name}"]`) ?? form.querySelector(`[name="${name}"]`)?.closest('.field') ?? null;
+    }
+
+    function clearError(name: string) {
+      const field = target(name);
+      field?.querySelector('.error')?.remove();
+      field?.querySelectorAll('[aria-invalid]').forEach((el) => {
+        el.removeAttribute('aria-invalid');
+        const ids = (el.getAttribute('aria-describedby') ?? '').split(' ').filter((x) => x && !x.endsWith('-error'));
+        ids.length ? el.setAttribute('aria-describedby', ids.join(' ')) : el.removeAttribute('aria-describedby');
+      });
+      field?.removeAttribute('aria-describedby');
+    }
+
+    function showErrors(errors: Record<string, string>) {
+      form.querySelectorAll<HTMLInputElement>('[name]').forEach((el) => clearError(el.name));
+      let first: HTMLElement | null = null;
+      for (const [name, msg] of Object.entries(errors)) {
+        const field = target(name);
+        if (!field) continue;
+        const errId = `${form.id}-${name}-error`;
+        const p = document.createElement('p');
+        p.className = 'error';
+        p.id = errId;
+        p.textContent = msg;
+        const controls = field.querySelectorAll<HTMLElement>('input, textarea');
+        if (field.tagName === 'FIELDSET') {
+          field.querySelector('legend')!.after(p);
+          field.setAttribute('aria-describedby', errId);
+        } else {
+          controls[0]?.after(p);
+        }
+        controls.forEach((c) => {
+          c.setAttribute('aria-invalid', 'true');
+          const ids = (c.getAttribute('aria-describedby') ?? '').split(' ').filter(Boolean);
+          c.setAttribute('aria-describedby', [errId, ...ids].join(' '));
+        });
+        first ??= controls[0] ?? null;
+      }
+      first?.focus();
+    }
+
+    // Re-check a field once the visitor corrects it, so descriptions stay accurate.
+    form.addEventListener('change', (e) => {
+      const name = (e.target as HTMLInputElement).name;
+      if (!name || !target(name)?.querySelector('.error')) return;
+      const { errors } = validate(values());
+      if (!errors[name]) clearError(name);
+    });
+
+    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+    function setStatus(html: string, tone: 'ok' | 'bad') {
+      status.className = `status ${tone}`;
+      status.innerHTML = html;
+      status.focus();
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (inFlight) return; // double-click guard; the server is idempotent as well
+      status.textContent = '';
+      status.className = 'status';
+
+      const data = values();
+      const { errors } = validate(data);
+      if (Object.keys(errors).length) return showErrors(errors);
+      showErrors({});
+
+      if (import.meta.env.PUBLIC_PREVIEW) {
+        return setStatus('<strong>This is a design preview.</strong> Forms are not connected, so nothing was sent.', 'bad');
+      }
+
+      inFlight = true;
+      button.disabled = true;
+      button.dataset.label = button.textContent ?? '';
+      button.textContent = 'Sending…';
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+      try {
+        const res = await fetch(form.dataset.endpoint!, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
+          body: JSON.stringify({ ...data, submissionKey: key, sourcePath: location.pathname }),
+          signal: controller.signal,
+        });
+        const body = await res.json().catch(() => null);
+
+        if (res.ok && body?.ok && typeof body.reference === 'string' && REFERENCE.test(body.reference) && body.message) {
+          form.querySelector('.fields')!.setAttribute('hidden', '');
+          form.querySelector('.submit-row')!.setAttribute('hidden', '');
+          form.querySelector('.privacy')!.setAttribute('hidden', '');
+          key = crypto.randomUUID(); // a deliberate new request needs a new key
+          setStatus(`<strong>${esc(body.message)}</strong>`, 'ok');
+        } else if (res.status === 422 && body?.fields) {
+          showErrors(body.fields);
+        } else if (res.status >= 400 && res.status < 500) {
+          setStatus(`<strong>${esc(body?.message ?? "We couldn't accept this request.")}</strong> Try again or ${emailLink}.`, 'bad');
+        } else {
+          throw new Error('unconfirmed');
+        }
+      } catch {
+        // Timeout, network error, 5xx or malformed receipt: keep the same key so a retry cannot duplicate.
+        setStatus(`<strong>We couldn't confirm receipt.</strong> Retry this request or ${emailLink}.`, 'bad');
+      } finally {
+        clearTimeout(timer);
+        inFlight = false;
+        button.disabled = false;
+        button.textContent = button.dataset.label ?? 'Submit';
+      }
+    });
+  }
+</script>
+
+<style>
+  .intake {
+    border-radius: var(--radius-lg);
+    padding: clamp(20px, 3vw, 36px);
+    display: grid;
+    gap: 18px;
+  }
+  .email-fallback {
+    margin: 0;
+    font-weight: 600;
+  }
+  .form {
+    display: grid;
+    gap: 20px;
+  }
+  .form[hidden] {
+    display: none;
+  }
+  .fields {
+    display: grid;
+    gap: 18px;
+  }
+  @media (min-width: 640px) {
+    .fields {
+      grid-template-columns: 1fr 1fr;
+    }
+    .wide {
+      grid-column: 1 / -1;
+    }
+  }
+  .field {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .field[hidden] {
+    display: none;
+  }
+  label,
+  legend {
+    font-weight: 700;
+    font-size: 0.9875rem;
+  }
+  legend {
+    padding: 0;
+    margin-bottom: 6px;
+  }
+  .req,
+  .opt {
+    font-weight: 500;
+    font-size: 0.8125rem;
+    color: var(--help);
+    margin-left: 4px;
+  }
+  .hint {
+    margin: -2px 0 4px;
+    font-size: 0.9375rem;
+    color: var(--help);
+  }
+  input[type='text'],
+  input[type='email'],
+  input[type='date'],
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    font: inherit;
+    color: var(--text);
+    background: var(--paper-2);
+    border: 1.5px solid #8a909c;
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  textarea {
+    resize: vertical;
+  }
+  .choices {
+    display: grid;
+    gap: 6px;
+  }
+  .choices.row {
+    grid-template-columns: repeat(auto-fit, minmax(110px, max-content));
+    gap: 6px 20px;
+  }
+  .choices label,
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  input[type='radio'],
+  input[type='checkbox'] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--text);
+    flex: none;
+  }
+  [aria-invalid='true']:not([type='radio']) {
+    border-color: var(--link-light);
+    border-width: 2px;
+  }
+  .intake :global(.error) {
+    margin: 0;
+    color: var(--link-light);
+    font-weight: 700;
+    font-size: 0.9375rem;
+  }
+  .privacy {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--help);
+  }
+  .privacy :global(svg) {
+    flex: none;
+    margin-top: 3px;
+  }
+  .privacy[hidden],
+  .submit-row[hidden],
+  .fields[hidden] {
+    display: none;
+  }
+  .submit-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+  }
+  .submit-row a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .status:empty {
+    display: none;
+  }
+  .status {
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    border: 2px solid var(--line-light);
+    background: var(--paper-2);
+  }
+  .status.bad {
+    border-color: var(--link-light);
+  }
+  .status.ok {
+    border-color: #1f7a4d;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>

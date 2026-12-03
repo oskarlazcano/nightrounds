@@ -18,21 +18,18 @@ const { eyebrow, title, lede } = Astro.props;
 
 <style>
   .page-hero {
-    padding-block: clamp(48px, 8vw, 96px) clamp(40px, 6vw, 72px);
-    border-bottom: 1px solid var(--line);
-    background:
-      radial-gradient(60rem 30rem at 100% 0%, var(--anchor-soft), transparent 60%),
-      var(--bg);
+    padding-block: clamp(44px, 7vw, 88px) clamp(36px, 5vw, 64px);
+    border-bottom: 1px solid var(--line-dark);
+    background: radial-gradient(48rem 24rem at 100% 0%, rgb(240 59 77 / 0.12), transparent 60%);
   }
   h1 {
-    max-width: 18ch;
-    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    max-width: 20ch;
   }
   .actions:not(:empty) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px 24px;
-    margin-top: 28px;
+    gap: 14px 20px;
+    margin-top: 26px;
   }
 </style>

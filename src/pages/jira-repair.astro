@@ -1,0 +1,100 @@
+---
+import InquiryForm from '../components/InquiryForm.astro';
+import PageHero from '../components/PageHero.astro';
+import Base from '../layouts/Base.astro';
+
+// Fictional test tickets (spec page 5). Shown as HTML, not an image.
+const tickets = [
+  { id: 'J-01', case: 'Hardware request', result: 'The approval was routed to the requester’s manager once.' },
+  { id: 'J-02', case: 'Manager missing', result: 'The ticket was flagged, entered the exception queue and requested zero approvals.' },
+  { id: 'J-03', case: 'Software request', result: 'The original queue and assignee stayed unchanged.' },
+];
+---
+
+<Base
+  title="Jira Cloud automation rule repair | NightRounds"
+  description="Repair one Jira Cloud automation rule without giving us a login. We fix it from a sanitized copy and return a corrected rule, test results and rollback notes."
+>
+  <PageHero
+    eyebrow="Jira workflow automation"
+    title="Repair one Jira Cloud automation rule without giving us a login."
+    lede="Tell us what the rule should do and what happens instead. If we can reproduce the problem from a sanitized copy, we repair it in our lab. Your global Jira administrator tests and releases the change."
+  >
+    <a class="btn btn-primary" href="#request">Request a Jira repair</a>
+    <a class="btn btn-secondary" href="#sample-handoff">Read the sample handoff</a>
+  </PageHero>
+
+  <section class="section light">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">How it works</span>
+        <h2>Scope and price in writing, then the fix.</h2>
+      </div>
+      <div class="prose">
+        <p class="lede">
+          We confirm scope and price in writing. After full intake we return a corrected rule, three test results, field
+          mapping and rollback notes.
+        </p>
+        <p class="muted">Additional backlog work is quoted separately.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light tight" id="sample-handoff">
+    <div class="wrap">
+      <div class="panel">
+        <span class="eyebrow">Sample handoff</span>
+        <h2>Approval routing · Fictional test tickets</h2>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Results of three fictional test tickets after the rule repair</caption>
+            <thead>
+              <tr><th scope="col">Ticket</th><th scope="col">Case</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+              {
+                tickets.map((t) => (
+                  <tr>
+                    <th scope="row">{t.id}</th>
+                    <td>{t.case}</td>
+                    <td>{t.result}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <h3 class="sub">Administrator handoff</h3>
+        <p>
+          Import the rule disabled, remap your local fields and rerun all three tickets in an isolated project. Your
+          administrator approves release. To roll back, disable the replacement and restore the prior rule.
+        </p>
+        <p class="muted small">These tickets are fictional examples, not client records.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="request">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Request</span>
+        <h2>Request a Jira repair</h2>
+        <p class="muted">Your submission starts scope review. The repair window begins only when complete intake is confirmed.</p>
+      </div>
+      <InquiryForm intent="jira" submitLabel="Request a Jira repair" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sub {
+    margin-top: 28px;
+  }
+  .small {
+    font-size: 0.9375rem;
+    margin: 0;
+  }
+  .table-wrap {
+    margin-top: 12px;
+  }
+</style>

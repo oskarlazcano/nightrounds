@@ -1,0 +1,9 @@
+---
+// Body for retired URLs. functions/_middleware.js serves it with HTTP 410 (spec page 11).
+import Recovery from '../components/Recovery.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page unavailable | NightRounds" description="That page has moved or is unavailable." noindex>
+  <Recovery />
+</Base>

@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 # local editor/agent config
 .claude/
+
+# Cloudflare local state and secrets
+.wrangler/
+.dev.vars

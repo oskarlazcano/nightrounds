@@ -1,52 +1,35 @@
 /*
- * NightRounds design tokens.
- * Two palette directions (packet section 3): A "Night Teal" is the default,
- * B "Harbor Navy" is applied with <html data-palette="b">. The Owner picks one;
- * the other block can then be deleted.
+ * NightRounds design tokens (spec page 2).
+ * Dark base, one coral accent for primary actions, light panels for reading.
  */
 :root {
-  --anchor: #0e4a55;
-  --anchor-deep: #0a2c33;
-  --anchor-soft: #dcebea;
-  --bg: #f6f1e9;
-  --surface: #fffdf9;
-  --surface-2: #efe8dc;
-  --text: #1b2426;
-  --muted: #4a5759;
-  --line: #e2d8c7;
-  --accent: #f2b544;
-  --accent-hover: #e6a52c;
-  --on-accent: #1c1406;
-  --on-deep: #f3efe7;
-  --on-deep-muted: #b9c9c8;
-  --focus: #b4462f;
+  --ink: #0a0c11;
+  --ink-2: #181c23;
+  --ink-3: #232833;
+  --line-dark: #2e3440;
+  --on-ink: #f4f4f6;
+  --on-ink-muted: #b3b9c5;
 
-  --font-display: 'Fraunces Variable', Georgia, serif;
-  --font-body: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --paper: #f4f4f6;
+  --paper-2: #ffffff;
+  --line-light: #d9dce3;
+  --text: #1a1d24;
+  --help: #545b68;
 
-  --radius: 14px;
-  --radius-lg: 22px;
-  --shadow: 0 1px 2px rgb(20 30 30 / 0.05), 0 8px 24px -12px rgb(20 30 30 / 0.18);
-  --wrap: 1180px;
+  --coral: #f03b4d;
+  --coral-hover: #ff5a69;
+  --on-coral: #0a0c11;
+  --link-dark: #ff7a86;
+  --link-light: #b3192c;
+  --focus-dark: #f4f4f6;
+  --focus-light: #b3192c;
+
+  --font: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --wrap: 1200px;
   --gutter: clamp(16px, 4vw, 40px);
-}
-
-:root[data-palette='b'] {
-  --anchor: #1e3557;
-  --anchor-deep: #111f36;
-  --anchor-soft: #dfe5ef;
-  --bg: #f4f0ea;
-  --surface: #fffdfa;
-  --surface-2: #ebe4d8;
-  --text: #1a1f29;
-  --muted: #4b5262;
-  --line: #ded5c6;
-  --accent: #b4462f;
-  --accent-hover: #9c3a26;
-  --on-accent: #ffffff;
-  --on-deep: #f1eee8;
-  --on-deep-muted: #b8c2d3;
-  --focus: #b4462f;
+  --header-h: 72px;
 }
 
 *,
@@ -57,9 +40,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 96px;
+  scroll-padding-top: calc(var(--header-h) + 16px);
 }
-
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -68,12 +50,11 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-body);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-family: var(--font);
   font-size: 1.0625rem;
-  line-height: 1.65;
-  text-rendering: optimizeLegibility;
+  line-height: 1.6;
 }
 
 img,
@@ -84,35 +65,32 @@ svg {
 
 h1,
 h2,
-h3,
-h4 {
-  font-family: var(--font-display);
-  font-weight: 560;
+h3 {
+  font-weight: 750;
   line-height: 1.12;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
   margin: 0 0 0.5em;
-  font-variation-settings: 'opsz' 96, 'SOFT' 30;
   text-wrap: balance;
 }
-
 h1 {
-  font-size: clamp(2.35rem, 5.6vw, 4.25rem);
+  font-size: clamp(2.1rem, 5.2vw, 3.9rem);
 }
 h2 {
-  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
 }
 h3 {
-  font-size: 1.35rem;
-  font-variation-settings: 'opsz' 36;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
 }
-
 p {
   margin: 0 0 1em;
 }
 
+/* Text links are always underlined (spec page 2). */
 a {
-  color: var(--anchor);
-  text-underline-offset: 0.18em;
+  color: var(--link-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
 }
 a:hover {
@@ -120,9 +98,11 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 3px solid var(--focus-dark);
   outline-offset: 3px;
-  border-radius: 4px;
+}
+.light :focus-visible {
+  outline-color: var(--focus-light);
 }
 
 .wrap {
@@ -131,48 +111,49 @@ a:hover {
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
+.section {
+  padding-block: clamp(48px, 8vw, 104px);
+}
+.section + .section.tight {
+  padding-top: 0;
+}
 
+.eyebrow {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  /* Lighter coral keeps small text above 4.5:1 on both dark backgrounds. */
+  color: var(--link-dark);
+  margin-bottom: 14px;
+}
+.lede {
+  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+  color: var(--on-ink-muted);
+  max-width: 62ch;
+}
+.muted {
+  color: var(--on-ink-muted);
+}
 .prose {
   max-width: 68ch;
 }
 
-.section {
-  padding-block: clamp(56px, 9vw, 112px);
+/* Light reading panels: #1A1D24 text, #545B68 help text. */
+.light {
+  background: var(--paper);
+  color: var(--text);
 }
-
-.eyebrow {
-  display: inline-block;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--anchor);
-  margin-bottom: 14px;
+.light a {
+  color: var(--link-light);
 }
-
-.lede {
-  font-size: clamp(1.125rem, 1.6vw, 1.3rem);
-  color: var(--muted);
-  max-width: 60ch;
+.light .lede,
+.light .muted {
+  color: var(--help);
 }
-
-.deep {
-  background: var(--anchor-deep);
-  color: var(--on-deep);
-}
-.deep .eyebrow {
-  color: var(--accent);
-}
-.deep .lede,
-.deep .muted {
-  color: var(--on-deep-muted);
-}
-.deep a:not(.btn) {
-  color: var(--on-deep);
-}
-
-.muted {
-  color: var(--muted);
+.light .eyebrow {
+  color: var(--link-light);
 }
 
 .btn {
@@ -180,54 +161,54 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 52px;
-  padding: 14px 24px;
-  border-radius: 999px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 10px;
   font: inherit;
-  font-weight: 700;
+  font-weight: 750;
   font-size: 1rem;
   line-height: 1.2;
   text-decoration: none;
   border: 2px solid transparent;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .btn-primary {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--coral);
+  color: var(--on-coral);
 }
 .btn-primary:hover {
-  background: var(--accent-hover);
+  background: var(--coral-hover);
 }
-.btn-ghost {
+.btn-secondary {
   background: transparent;
-  color: var(--anchor);
-  border-color: currentColor;
+  color: var(--on-ink);
+  border-color: var(--line-dark);
 }
-.btn-ghost:hover {
-  background: var(--anchor-soft);
+.btn-secondary:hover {
+  border-color: var(--on-ink-muted);
 }
-.deep .btn-ghost {
-  color: var(--on-deep);
+.light .btn-primary {
+  color: var(--on-coral);
 }
-.deep .btn-ghost:hover {
-  background: rgb(255 255 255 / 0.08);
+.light .btn-secondary {
+  color: var(--text);
+  border-color: var(--line-light);
 }
 
-.text-link {
-  font-weight: 700;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.panel {
+  background: var(--ink-2);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 32px);
 }
-.text-link:hover {
-  text-decoration: underline;
+.light .panel {
+  background: var(--paper-2);
+  border-color: var(--line-light);
 }
 
 .grid {
   display: grid;
-  gap: 20px;
+  gap: 18px;
 }
 @media (min-width: 760px) {
   .grid-2 {
@@ -237,63 +218,48 @@ a:hover {
     grid-template-columns: repeat(3, 1fr);
   }
 }
-@media (min-width: 760px) and (max-width: 1023px) {
-  .grid-3.grid-collapse {
-    grid-template-columns: 1fr;
-  }
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: clamp(22px, 3vw, 32px);
-}
 
 .split {
   display: grid;
-  gap: clamp(28px, 5vw, 72px);
+  gap: clamp(28px, 5vw, 64px);
   align-items: start;
 }
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .split {
     grid-template-columns: 5fr 7fr;
   }
 }
 
-.checks {
-  list-style: none;
-  padding: 0;
+.notice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-dark);
+  background: var(--ink-2);
+  font-size: 0.9875rem;
+}
+.notice > svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--coral);
+}
+.notice p {
   margin: 0;
-  display: grid;
-  gap: 10px;
 }
-.checks li {
-  position: relative;
-  padding-left: 30px;
+.light .notice {
+  background: var(--paper-2);
+  border-color: var(--line-light);
 }
-.checks li::before {
-  content: '';
-  position: absolute;
-  left: 2px;
-  top: 0.45em;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--anchor-soft)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%230e4a55' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    center / 16px no-repeat;
+.light .notice > svg {
+  color: var(--link-light);
 }
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  font-size: 0.9375rem;
-  font-weight: 600;
+.draft {
+  border: 2px dashed var(--coral);
+  border-radius: var(--radius);
+  padding: 14px 16px;
 }
 
 .sr-only {
@@ -307,17 +273,45 @@ a:hover {
   white-space: nowrap;
   border: 0;
 }
-
 .skip-link {
   position: absolute;
   left: 16px;
   top: -100px;
   z-index: 100;
-  background: var(--surface);
+  background: var(--on-ink);
+  color: var(--ink);
   padding: 12px 18px;
-  border-radius: 10px;
+  border-radius: 8px;
   font-weight: 700;
 }
 .skip-link:focus {
   top: 12px;
+}
+
+/* Tables used for fictional evidence (Jira, partner sample). */
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9875rem;
+}
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 10px;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line-light);
+}
+thead th {
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--help);
 }

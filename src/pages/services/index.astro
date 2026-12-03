@@ -1,49 +1,49 @@
 ---
-import CtaBand from '../../components/CtaBand.astro';
 import PageHero from '../../components/PageHero.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import Base from '../../layouts/Base.astro';
-import { services } from '../../data/site';
-
-const flagship = services.filter((s) => s.flagship);
-const more = services.filter((s) => !s.flagship);
+import { projectReviewHref, services } from '../../data/site';
 ---
 
-<Base title="Services" description="After-hours help desk, managed IT and security, HIPAA security programs, assessments, and Microsoft 365 projects for care facilities and small businesses.">
-  <PageHero
-    eyebrow="Services"
-    title="Everything we do, in plain terms."
-    lede="Start with one service or combine them. Every plan comes with written scope, written boundaries, and a starting price before you commit."
-  />
+<Base
+  title="Microsoft 365, Intune and Jira services | NightRounds"
+  description="Endpoint management and security, Microsoft 365 identity and access, and Jira workflow automation, each scoped and priced in writing before work starts."
+>
+  <PageHero eyebrow="Services" title="Find the right service for your team." lede="Each service starts with a problem your team already recognizes and a written scope." />
 
   <section class="section">
     <div class="wrap">
-      <h2 class="h">Core plans</h2>
-      <div class="grid grid-3 grid-collapse">{flagship.map((s) => <ServiceCard service={s} />)}</div>
+      <ol class="cards grid grid-3">
+        {services.map((s, i) => <li><ServiceCard service={s} index={i} /></li>)}
+      </ol>
     </div>
   </section>
 
-  <section class="section more">
-    <div class="wrap">
-      <h2 class="h">Assessments, projects, and advisory</h2>
-      <p class="lede">Scoped to your environment. Detail pages for these are on the way; a discovery call is the fastest way to a quote.</p>
-      <div class="grid grid-2">{more.map((s) => <ServiceCard service={s} />)}</div>
+  <section class="section light" id="scope-and-price">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Scope and price</span>
+        <h2>Priced in writing, before work starts.</h2>
+      </div>
+      <div>
+        <p class="lede">
+          We agree the scope, price and responsibilities in writing before work starts. Tell us what you manage, what is
+          going wrong and who approves the change.
+        </p>
+        <p class="muted">Every quote is private and written for your project, so we do not publish a price list.</p>
+        <a class="btn btn-primary" href={projectReviewHref()}>Request a project review</a>
+      </div>
     </div>
   </section>
-
-  <CtaBand />
 </Base>
 
 <style>
-  .h {
-    font-size: 1.75rem;
-    margin-bottom: 24px;
+  .cards {
+    list-style: none;
+    padding: 0;
+    margin: 0;
   }
-  .more {
-    padding-top: 0;
-  }
-  .more .lede {
-    margin-top: -8px;
-    margin-bottom: 28px;
+  .cards li {
+    display: grid;
   }
 </style>

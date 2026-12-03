@@ -1,0 +1,28 @@
+---
+import { projectReviewHref } from '../data/site';
+---
+
+<section class="recovery">
+  <div class="wrap">
+    <h1>That page has moved or is unavailable.</h1>
+    <ul>
+      <li><a class="btn btn-primary" href="/services/">Explore services</a></li>
+      <li><a class="btn btn-secondary" href={projectReviewHref()}>Request a project review</a></li>
+      <li><a class="btn btn-secondary" href="/partners/">For IT providers</a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .recovery {
+    padding-block: clamp(64px, 12vw, 140px);
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 28px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

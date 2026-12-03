@@ -1,0 +1,46 @@
+---
+/** Light reading panel for privacy, terms and accessibility (spec page 10). */
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+}
+const { title, description, heading } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <PageHero eyebrow="Legal" title={heading} />
+  <section class="section light">
+    <div class="wrap">
+      <article class="prose body">
+        <slot />
+        <h2>Contact</h2>
+        <p>
+          {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span class="draft">Monitored business email: to be verified</span>}
+        </p>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .body :global(h2) {
+    font-size: 1.5rem;
+    margin-top: 1.8em;
+  }
+  .body :global(ul) {
+    padding-left: 1.3em;
+  }
+  .body :global(li) {
+    margin-bottom: 0.4em;
+  }
+  .body :global(.draft) {
+    display: inline;
+    padding: 2px 6px;
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,18 @@
+# Cloudflare Pages project config. The Owner creates the project and the D1
+# database in his own Cloudflare account, then replaces database_id.
+name = "nightrounds"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nightrounds-intake"
+database_id = "00000000-0000-0000-0000-000000000000" # TBD: from `wrangler d1 create nightrounds-intake`
+migrations_dir = "migrations"
+
+[vars]
+MAIL_MODE = "graph"
+TEST_MARKER = "NRTEST"
+# Set as encrypted secrets, never here: REVIEWER_PROJECT, REVIEWER_JIRA, REVIEWER_PARTNER,
+# REVIEWER_ELIJAH, MAIL_SENDER, GRAPH_TENANT_ID, GRAPH_CLIENT_ID, GRAPH_CLIENT_SECRET,
+# ADMIN_TOKEN, TURNSTILE_SECRET, PROTECTED_DOMAINS

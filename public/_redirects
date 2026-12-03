@@ -1,0 +1,9 @@
+# Cloudflare Pages permanent redirects (spec page 11). 410s live in functions/_middleware.js.
+/book-a-call           /contact/                    301
+/book-a-call/          /contact/                    301
+/pricing               /services/#scope-and-price   301
+/pricing/              /services/#scope-and-price   301
+/long-term-care        /industries/healthcare/      301
+/long-term-care/       /industries/healthcare/      301
+/industries            /industries/healthcare/      301
+/industries/           /industries/healthcare/      301

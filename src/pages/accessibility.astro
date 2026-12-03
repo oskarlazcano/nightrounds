@@ -1,23 +1,25 @@
 ---
-import Prose from '../layouts/Prose.astro';
+import Legal from '../layouts/Legal.astro';
 import { site } from '../data/site';
 ---
 
-<Prose title="Accessibility statement" description={`Accessibility commitment for the ${site.name} website.`} eyebrow="Legal">
-  <p class="draft">
-    <strong>Placeholder.</strong> Final wording is supplied by the Owner. The commitments below match how the site is
-    built and tested.
+<Legal
+  title="Accessibility feedback | NightRounds"
+  description="How to tell NightRounds about a problem using a page or form, and how the site is tested."
+  heading="Accessibility feedback"
+>
+  <p>
+    If you have trouble using a page or form, email us with the page address and what you were trying to do. Tell us how
+    you would like us to respond.
   </p>
-  <h2>Our target</h2>
-  <p>This website aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1, level AA.</p>
-  <h2>What we do</h2>
+  <h2>Our target and testing</h2>
+  <p>We build this site to WCAG 2.2 AA.</p>
   <ul>
-    <li>Body text at 17px or larger, with clear heading structure.</li>
-    <li>Color contrast checked against AA ratios.</li>
-    <li>Every page works with a keyboard, with visible focus.</li>
-    <li>Forms have labels and error messages that are announced to screen readers.</li>
-    <li>Automated checks plus manual keyboard and screen-reader testing on changed pages.</li>
+    <li>Last tested: <span class="draft">{site.legal.accessibilityTestDate ?? '{real test date}'}</span></li>
+    <li>
+      Tested routes: home, services, endpoint management, identity and access, Jira repair, IT providers, healthcare,
+      about, contact and the three inquiry forms.
+    </li>
+    <li>Known issues: <span class="draft">{'{record known issues from the release test}'}</span></li>
   </ul>
-  <h2>Tell us about a problem</h2>
-  <p>If something on this site is hard to use, please <a href="/contact">contact us</a> and we’ll fix it.</p>
-</Prose>
+</Legal>

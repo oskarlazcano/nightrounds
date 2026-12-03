@@ -1,0 +1,78 @@
+---
+/**
+ * Template for a service page: hero, labeled scope rows, primary action.
+ * New service pages copy one of src/pages/services/* and change the props.
+ */
+import CtaBand from '../components/CtaBand.astro';
+import PageHero from '../components/PageHero.astro';
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  heading: string;
+  lede: string;
+  rows: { label: string; body: string }[];
+  action: { href: string; label: string; note?: string };
+}
+
+const { title, description, eyebrow, heading, lede, rows, action } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <PageHero eyebrow={eyebrow} title={heading} lede={lede}>
+    <a class="btn btn-primary" href={action.href}>{action.label}</a>
+    <a class="btn btn-secondary" href="/services/">All services</a>
+  </PageHero>
+
+  <section class="section light">
+    <div class="wrap">
+      <dl class="rows">
+        {
+          rows.map((r) => (
+            <div class="row">
+              <dt>{r.label}</dt>
+              <dd>{r.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <slot />
+      {action.note && <p class="muted note">{action.note}</p>}
+    </div>
+  </section>
+
+  <CtaBand href={action.href} />
+</Base>
+
+<style>
+  .rows {
+    margin: 0;
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--line-light);
+  }
+  .row {
+    display: grid;
+    gap: 6px 40px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line-light);
+  }
+  @media (min-width: 760px) {
+    .row {
+      grid-template-columns: 240px 1fr;
+    }
+  }
+  dt {
+    font-weight: 750;
+  }
+  dd {
+    margin: 0;
+    max-width: 68ch;
+  }
+  .note {
+    margin-top: 24px;
+    max-width: 68ch;
+  }
+</style>

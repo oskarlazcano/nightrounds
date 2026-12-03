@@ -1,0 +1,38 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import { projectReviewHref } from '../../data/site';
+---
+
+<ServiceLayout
+  title="Microsoft 365 identity and access management | NightRounds"
+  description="Give the right people the right access. We review one Microsoft 365 identity workflow and help your admin close the gaps."
+  eyebrow="Identity & access"
+  heading="Give the right people the right access."
+  lede="When someone joins, changes roles or leaves, your team should know who approved their access and who verified the change. We review one Microsoft 365 identity workflow and help your admin close the gaps."
+  rows={[
+    {
+      label: 'What we can scope',
+      body: 'Review Entra ID groups, access assignments and sign-in policies. Trace onboarding or offboarding from request to approval and completion.',
+    },
+    {
+      label: 'First purchase',
+      body: 'Choose one workflow or user group. We map the current process, record exceptions and identify who owns the next action. Project work may include a pilot for MFA, Conditional Access or a documented lifecycle automation.',
+    },
+    {
+      label: 'What you get',
+      body: 'You receive a workflow map, a list of gaps with owners, and a test and rollback plan for any proposed change. Your administrator authorizes production changes.',
+    },
+  ]}
+  action={{ href: projectReviewHref({ service: 'identity' }), label: 'Request a project review' }}
+>
+  <p class="partner">
+    IT providers can also <a href="/partners/#request">request the private three-case offboarding example</a>.
+  </p>
+</ServiceLayout>
+
+<style>
+  .partner {
+    margin-top: 24px;
+    font-weight: 600;
+  }
+</style>

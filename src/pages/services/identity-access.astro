@@ -1,14 +1,23 @@
 ---
 import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import { faqs } from '../../data/faq';
 import { projectReviewHref } from '../../data/site';
 ---
 
 <ServiceLayout
-  title="Microsoft 365 identity and access management | NightRounds"
-  description="Give the right people the right access. We review one Microsoft 365 identity workflow and help your admin close the gaps."
+  slug="identity"
+  title="Microsoft 365 identity & access (Entra ID) | NightRounds"
+  description="Give the right people the right access. We review one Microsoft 365 identity workflow in Entra ID, from onboarding to offboarding, and help close the gaps."
   eyebrow="Identity & access"
   heading="Give the right people the right access."
   lede="When someone joins, changes roles or leaves, your team should know who approved their access and who verified the change. We review one Microsoft 365 identity workflow and help your admin close the gaps."
+  serviceType="Microsoft Entra ID identity and access management"
+  checks={[
+    'Entra ID groups and access assignments',
+    'Sign-in policies, including MFA and Conditional Access',
+    'Onboarding and offboarding, from request to approval and completion',
+    'Who owns the next action when something is missed',
+  ]}
   rows={[
     {
       label: 'What we can scope',
@@ -23,6 +32,7 @@ import { projectReviewHref } from '../../data/site';
       body: 'You receive a workflow map, a list of gaps with owners, and a test and rollback plan for any proposed change. Your administrator authorizes production changes.',
     },
   ]}
+  faqs={faqs.identity}
   action={{ href: projectReviewHref({ service: 'identity' }), label: 'Request a project review' }}
 >
   <p class="partner">

@@ -272,7 +272,9 @@ const answers = [
     function setStatus(html: string, tone: 'ok' | 'bad') {
       status.className = `status ${tone}`;
       status.innerHTML = html;
-      status.focus();
+      status.focus({ preventScroll: true });
+      // The form may have just collapsed; bring the message into view explicitly.
+      status.scrollIntoView({ block: 'center' });
     }
 
     form.addEventListener('submit', async (e) => {
@@ -334,6 +336,9 @@ const answers = [
 
 <style>
   .intake {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 60px -40px rgb(18 21 27 / 0.5);
     border-radius: var(--radius-lg);
     padding: clamp(20px, 3vw, 36px);
     display: grid;

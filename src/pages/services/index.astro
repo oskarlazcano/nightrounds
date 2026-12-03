@@ -1,29 +1,52 @@
 ---
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
 import PageHero from '../../components/PageHero.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import Base from '../../layouts/Base.astro';
-import { projectReviewHref, services } from '../../data/site';
+import { projectReviewHref, services, site } from '../../data/site';
+
+const origin = Astro.site ?? new URL(site.origin);
+const list = {
+  '@type': 'ItemList',
+  name: 'NightRounds services',
+  itemListElement: services.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(s.href, origin).href,
+    name: s.name,
+  })),
+};
 ---
 
 <Base
-  title="Microsoft 365, Intune and Jira services | NightRounds"
+  title="Microsoft 365, Intune & Jira services | NightRounds"
   description="Endpoint management and security, Microsoft 365 identity and access, and Jira workflow automation, each scoped and priced in writing before work starts."
+  crumbs={[{ name: 'Services', href: '/services/' }]}
+  schema={[list]}
+  og="services"
+  pageType="CollectionPage"
 >
-  <PageHero eyebrow="Services" title="Find the right service for your team." lede="Each service starts with a problem your team already recognizes and a written scope." />
+  <PageHero
+    eyebrow="Services"
+    title="Find the right service for your team."
+    lede="Each service starts with a problem your team already recognizes and a written scope."
+    crumbs={[{ name: 'Services', href: '/services/' }]}
+  />
 
   <section class="section">
     <div class="wrap">
       <ol class="cards grid grid-3">
-        {services.map((s, i) => <li><ServiceCard service={s} index={i} /></li>)}
+        {services.map((s, i) => <li><ServiceCard service={s} index={i} headingLevel="h2" /></li>)}
       </ol>
     </div>
   </section>
 
-  <section class="section light" id="scope-and-price">
+  <section class="section rule-top" id="scope-and-price" aria-labelledby="price-title">
     <div class="wrap split">
       <div>
-        <span class="eyebrow">Scope and price</span>
-        <h2>Priced in writing, before work starts.</h2>
+        <span class="label">Scope and price</span>
+        <h2 id="price-title">Priced in writing, before work starts.</h2>
       </div>
       <div>
         <p class="lede">
@@ -31,10 +54,12 @@ import { projectReviewHref, services } from '../../data/site';
           going wrong and who approves the change.
         </p>
         <p class="muted">Every quote is private and written for your project, so we do not publish a price list.</p>
-        <a class="btn btn-primary" href={projectReviewHref()}>Request a project review</a>
+        <a class="btn btn-primary" href={projectReviewHref()}>Request a project review <Icon name="arrow" size={18} /></a>
       </div>
     </div>
   </section>
+
+  <CtaBand />
 </Base>
 
 <style>

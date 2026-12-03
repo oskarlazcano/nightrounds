@@ -1,66 +1,104 @@
 ---
-import { footerNav, site } from '../data/site';
+import { footerGroups, site } from '../data/site';
 import Wordmark from './Wordmark.astro';
 
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
+<footer class="site-footer dark">
   <div class="wrap cols">
-    <div>
-      <Wordmark />
-      <p class="muted blurb">Microsoft 365 device and access projects for IT teams and service providers.</p>
+    <div class="about">
+      <a href="/" class="home" aria-label={`${site.name} home`}><Wordmark /></a>
+      <p class="muted blurb">Microsoft 365 device and access projects for IT teams and service providers, with a written handoff your administrator can verify.</p>
       <p class="email">
         {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span class="muted">Business email: published before launch</span>}
       </p>
     </div>
-    <nav aria-label="Footer">
-      <ul>{footerNav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-    </nav>
+    {
+      footerGroups.map((g) => (
+        <nav aria-label={`Footer: ${g.title}`}>
+          <h2 class="label">{g.title}</h2>
+          <ul>
+            {g.links.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
   </div>
   <div class="wrap legal">
     <p class="muted">&copy; {year} {site.legalName}</p>
+    <p class="muted">Microsoft 365, Intune and Entra are trademarks of Microsoft. Jira is a trademark of Atlassian.</p>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--line-dark);
-    padding-top: 48px;
-    font-size: 0.9875rem;
+    padding-top: clamp(56px, 8vw, 88px);
+    font-size: 0.975rem;
   }
   .cols {
     display: grid;
-    gap: 32px;
+    gap: 36px 32px;
   }
-  @media (min-width: 760px) {
+  @media (min-width: 640px) {
     .cols {
-      grid-template-columns: 1fr 1fr;
-      align-items: start;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .about {
+      grid-column: 1 / -1;
     }
   }
+  @media (min-width: 1024px) {
+    .cols {
+      grid-template-columns: 1.6fr 1fr 1fr 0.8fr;
+    }
+    .about {
+      grid-column: auto;
+    }
+  }
+  .home {
+    color: var(--on-ink);
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    text-decoration: none;
+  }
   .blurb {
-    margin: 16px 0 8px;
-    max-width: 38ch;
+    margin: 14px 0 8px;
+    max-width: 40ch;
+  }
+  h2.label {
+    font-size: 0.75rem;
+    margin-bottom: 10px;
   }
   ul {
     list-style: none;
     padding: 0;
     margin: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px 24px;
   }
   li a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
     color: var(--on-ink);
+    text-decoration-color: var(--on-ink-muted);
+  }
+  li a:hover {
+    text-decoration-color: var(--coral);
   }
   .legal {
-    margin-top: 32px;
-    padding-block: 20px 28px;
+    margin-top: 48px;
+    padding-block: 22px 30px;
     border-top: 1px solid var(--line-dark);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 24px;
+    font-size: 0.875rem;
   }
   .legal p {
     margin: 0;

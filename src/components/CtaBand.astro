@@ -1,5 +1,6 @@
 ---
 import { projectReviewHref } from '../data/site';
+import Icon from './Icon.astro';
 
 interface Props {
   title?: string;
@@ -14,34 +15,40 @@ const {
 } = Astro.props;
 ---
 
-<section class="section cta">
-  <div class="wrap">
-    <div class="inner">
-      <div>
-        <h2>{title}</h2>
-        <p class="muted">{body}</p>
-      </div>
-      <a class="btn btn-primary" href={href}>Request a project review</a>
+<section class="cta dark">
+  <div class="wrap inner">
+    <div>
+      <span class="label">Next step</span>
+      <h2>{title}</h2>
+      <p class="muted">{body}</p>
     </div>
+    <a class="btn btn-primary" href={href}>Request a project review <Icon name="arrow" size={18} /></a>
   </div>
 </section>
 
 <style>
+  .cta {
+    padding-block: clamp(56px, 9vw, 112px);
+    background:
+      radial-gradient(40rem 22rem at 100% 100%, rgb(240 59 77 / 0.22), transparent 65%),
+      var(--ink);
+    border-bottom: 1px solid var(--line-dark);
+  }
   .inner {
     display: grid;
-    gap: 24px;
-    align-items: center;
-    padding: clamp(24px, 4vw, 48px);
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--line-dark);
-    background: radial-gradient(36rem 18rem at 100% 0%, rgb(240 59 77 / 0.16), transparent 60%), var(--ink-2);
+    gap: 28px;
+    align-items: end;
   }
-  @media (min-width: 860px) {
+  @media (min-width: 900px) {
     .inner {
       grid-template-columns: 1fr auto;
     }
   }
+  h2 {
+    max-width: 20ch;
+  }
   p {
     margin: 0;
+    max-width: 56ch;
   }
 </style>

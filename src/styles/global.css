@@ -1,35 +1,43 @@
 /*
- * NightRounds design tokens (spec page 2).
- * Dark base, one coral accent for primary actions, light panels for reading.
+ * NightRounds — Design B "Runbook".
+ * Light-first editorial system: paper surfaces, ink type, ruled grid lines and
+ * monospace labels that echo the written handoffs the business sells.
+ * Coral stays the single action color; dark bands are used for emphasis only.
+ * All text pairs meet WCAG 2.2 AA (checked: --help on --paper 7.2:1, --link on --paper 6.1:1).
  */
 :root {
-  --ink: #0a0c11;
-  --ink-2: #181c23;
-  --ink-3: #232833;
-  --line-dark: #2e3440;
+  --paper: #f6f5f1;
+  --paper-2: #ffffff;
+  --paper-3: #ecebe5;
+  --line: #dcdad2;
+  --line-strong: #bdbab0;
+  --text: #12151b;
+  --help: #4b525e;
+
+  --ink: #0b0d12;
+  --ink-2: #161a22;
+  --line-dark: #2c323d;
   --on-ink: #f4f4f6;
   --on-ink-muted: #b3b9c5;
 
-  --paper: #f4f4f6;
-  --paper-2: #ffffff;
-  --line-light: #d9dce3;
-  --text: #1a1d24;
-  --help: #545b68;
-
   --coral: #f03b4d;
   --coral-hover: #ff5a69;
-  --on-coral: #0a0c11;
+  --on-coral: #0b0d12;
+  --link: #b3192c;
   --link-dark: #ff7a86;
-  --link-light: #b3192c;
-  --focus-dark: #f4f4f6;
-  --focus-light: #b3192c;
 
   --font: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --radius: 12px;
-  --radius-lg: 18px;
+  --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
+  --radius: 10px;
+  --radius-lg: 16px;
   --wrap: 1200px;
-  --gutter: clamp(16px, 4vw, 40px);
-  --header-h: 72px;
+  --gutter: clamp(18px, 4vw, 40px);
+  --header-h: 68px;
+
+  /* Back-compat aliases used by the shared form component. */
+  --line-light: var(--line);
+  --link-light: var(--link);
+  --focus-light: var(--link);
 }
 
 *,
@@ -50,11 +58,12 @@ html {
 
 body {
   margin: 0;
-  background: var(--ink);
-  color: var(--on-ink);
+  background: var(--paper);
+  color: var(--text);
   font-family: var(--font);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.62;
+  text-rendering: optimizeLegibility;
 }
 
 img,
@@ -66,29 +75,32 @@ svg {
 h1,
 h2,
 h3 {
-  font-weight: 750;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  font-weight: 760;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   margin: 0 0 0.5em;
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(2.1rem, 5.2vw, 3.9rem);
+  font-size: clamp(2.25rem, 6vw, 4.6rem);
+  letter-spacing: -0.045em;
 }
 h2 {
-  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
 }
 h3 {
   font-size: 1.2rem;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 p {
   margin: 0 0 1em;
+  text-wrap: pretty;
 }
 
 /* Text links are always underlined (spec page 2). */
 a {
-  color: var(--link-dark);
+  color: var(--link);
   text-decoration: underline;
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
@@ -98,11 +110,11 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus-dark);
+  outline: 3px solid var(--link);
   outline-offset: 3px;
 }
-.light :focus-visible {
-  outline-color: var(--focus-light);
+.dark :focus-visible {
+  outline-color: var(--on-ink);
 }
 
 .wrap {
@@ -112,48 +124,110 @@ a:hover {
   padding-inline: var(--gutter);
 }
 .section {
-  padding-block: clamp(48px, 8vw, 104px);
+  padding-block: clamp(56px, 9vw, 120px);
 }
-.section + .section.tight {
+.section.tight {
   padding-top: 0;
 }
-
-.eyebrow {
-  display: block;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  /* Lighter coral keeps small text above 4.5:1 on both dark backgrounds. */
-  color: var(--link-dark);
-  margin-bottom: 14px;
+.rule-top {
+  border-top: 1px solid var(--line);
 }
+
+/* Monospace label: section numbers, references, record fields. */
+.label,
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--help);
+  margin-bottom: 18px;
+}
+.label::before,
+.eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: var(--coral);
+}
+
 .lede {
-  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
-  color: var(--on-ink-muted);
-  max-width: 62ch;
+  font-size: clamp(1.125rem, 1.6vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--help);
+  max-width: 60ch;
 }
 .muted {
-  color: var(--on-ink-muted);
+  color: var(--help);
 }
 .prose {
   max-width: 68ch;
 }
+.prose h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  margin-top: 1.6em;
+}
 
-/* Light reading panels: #1A1D24 text, #545B68 help text. */
+/* Section header: label + heading left, optional intro right. */
+.sec-head {
+  display: grid;
+  gap: 8px 48px;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+.sec-head h2 {
+  margin: 0;
+  max-width: 18ch;
+}
+.sec-head p {
+  margin: 0;
+  color: var(--help);
+  max-width: 52ch;
+}
+@media (min-width: 900px) {
+  .sec-head {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+  .sec-head .label {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Dark emphasis bands. */
+.dark {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.dark a {
+  color: var(--link-dark);
+}
+.dark .lede,
+.dark .muted,
+.dark .sec-head p {
+  color: var(--on-ink-muted);
+}
+.dark .label,
+.dark .eyebrow {
+  color: var(--on-ink-muted);
+}
+
+/* Light islands (the form) keep light-surface colors inside dark bands. */
 .light {
-  background: var(--paper);
   color: var(--text);
 }
-.light a {
-  color: var(--link-light);
+.dark .light a {
+  color: var(--link);
 }
-.light .lede,
-.light .muted {
+.dark .light .muted,
+.dark .light .label {
   color: var(--help);
 }
-.light .eyebrow {
-  color: var(--link-light);
+.dark .light :focus-visible {
+  outline-color: var(--link);
 }
 
 .btn {
@@ -161,16 +235,23 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 48px;
+  min-height: 50px;
   padding: 12px 22px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   font: inherit;
-  font-weight: 750;
+  font-weight: 760;
   font-size: 1rem;
   line-height: 1.2;
   text-decoration: none;
   border: 2px solid transparent;
   cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+.btn svg {
+  transition: transform 0.15s;
+}
+.btn:hover svg {
+  transform: translateX(3px);
 }
 .btn-primary {
   background: var(--coral);
@@ -180,30 +261,34 @@ a:hover {
   background: var(--coral-hover);
 }
 .btn-secondary {
+  background: var(--paper-2);
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+.btn-secondary:hover {
+  border-color: var(--text);
+}
+.dark .btn-primary {
+  color: var(--on-coral);
+}
+.dark .btn-secondary {
   background: transparent;
   color: var(--on-ink);
   border-color: var(--line-dark);
 }
-.btn-secondary:hover {
+.dark .btn-secondary:hover {
   border-color: var(--on-ink-muted);
-}
-.light .btn-primary {
-  color: var(--on-coral);
-}
-.light .btn-secondary {
-  color: var(--text);
-  border-color: var(--line-light);
 }
 
 .panel {
-  background: var(--ink-2);
-  border: 1px solid var(--line-dark);
-  border-radius: var(--radius-lg);
-  padding: clamp(20px, 3vw, 32px);
-}
-.light .panel {
   background: var(--paper-2);
-  border-color: var(--line-light);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 3vw, 36px);
+}
+.dark .panel {
+  background: var(--ink-2);
+  border-color: var(--line-dark);
 }
 
 .grid {
@@ -221,13 +306,26 @@ a:hover {
 
 .split {
   display: grid;
-  gap: clamp(28px, 5vw, 64px);
+  gap: clamp(28px, 5vw, 72px);
   align-items: start;
 }
 @media (min-width: 960px) {
   .split {
     grid-template-columns: 5fr 7fr;
   }
+  .split > .sticky {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+}
+
+/* Arrow link with a 44px target. */
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 720;
 }
 
 .notice {
@@ -236,24 +334,17 @@ a:hover {
   align-items: flex-start;
   padding: 14px 16px;
   border-radius: var(--radius);
-  border: 1px solid var(--line-dark);
-  background: var(--ink-2);
+  border: 1px solid var(--line);
+  background: var(--paper-2);
   font-size: 0.9875rem;
 }
 .notice > svg {
   flex: none;
   margin-top: 3px;
-  color: var(--coral);
+  color: var(--link);
 }
 .notice p {
   margin: 0;
-}
-.light .notice {
-  background: var(--paper-2);
-  border-color: var(--line-light);
-}
-.light .notice > svg {
-  color: var(--link-light);
 }
 
 .draft {
@@ -278,8 +369,8 @@ a:hover {
   left: 16px;
   top: -100px;
   z-index: 100;
-  background: var(--on-ink);
-  color: var(--ink);
+  background: var(--text);
+  color: var(--paper);
   padding: 12px 18px;
   border-radius: 8px;
   font-weight: 700;
@@ -306,12 +397,27 @@ th,
 td {
   text-align: left;
   vertical-align: top;
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--line-light);
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid var(--line);
 }
 thead th {
-  font-size: 0.8125rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--help);
+}
+tbody th {
+  font-family: var(--mono);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }

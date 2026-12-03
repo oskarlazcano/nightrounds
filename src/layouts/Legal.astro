@@ -12,9 +12,9 @@ interface Props {
 const { title, description, heading } = Astro.props;
 ---
 
-<Base title={title} description={description}>
-  <PageHero eyebrow="Legal" title={heading} />
-  <section class="section light">
+<Base title={title} description={description} crumbs={[{ name: heading, href: Astro.url.pathname }]}>
+  <PageHero eyebrow="Legal" title={heading} crumbs={[{ name: heading, href: Astro.url.pathname }]} />
+  <section class="section">
     <div class="wrap">
       <article class="prose body">
         <slot />

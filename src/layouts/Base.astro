@@ -1,56 +1,130 @@
 ---
+/**
+ * Document shell and the SEO layer for every page.
+ *
+ * - One <title> and meta description per page (spec page 11), absolute canonical.
+ * - Open Graph + Twitter large card with a per-page 1200 × 630 image (scripts/og.mjs).
+ * - One JSON-LD @graph: Organization, WebSite, WebPage, BreadcrumbList,
+ *   plus page-specific nodes (Service, FAQPage) passed in `schema`.
+ * - Preloaded variable font, inline critical CSS (astro.config.mjs).
+ */
 import '@fontsource-variable/manrope';
+import fontUrl from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { site } from '../data/site';
 
+export type Crumb = { name: string; href: string };
+
 interface Props {
-  /** Full browser title. Every indexable page sets its own (spec page 11). */
+  /** Full browser title. */
   title: string;
   description: string;
   noindex?: boolean;
+  /** Breadcrumb trail after Home, e.g. [{ name: 'Services', href: '/services/' }, …]. */
+  crumbs?: Crumb[];
+  /** Extra schema.org nodes for this page. */
+  schema?: Record<string, unknown>[];
+  /** Name of the share image in /og/ (without .png). */
+  og?: string;
+  pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
 }
 
-const { title, description, noindex = false } = Astro.props;
-const origin = Astro.site ?? new URL(site.origin);
-const canonical = new URL(Astro.url.pathname, origin).href;
-const hideFromSearch = noindex || import.meta.env.PUBLIC_PREVIEW;
+const { title, description, noindex = false, crumbs = [], schema = [], og = 'home', pageType = 'WebPage' } = Astro.props;
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: site.legalName,
-  alternateName: site.name,
-  url: origin.href,
-  description: site.description,
-  ...(site.email && { email: site.email }),
-  knowsAbout: ['Microsoft Intune', 'Microsoft Entra ID', 'Windows endpoint management', 'Jira Cloud automation'],
-};
+const origin = Astro.site ?? new URL(site.origin);
+const abs = (path: string) => new URL(path, origin).href;
+const canonical = abs(Astro.url.pathname);
+const hideFromSearch = noindex || import.meta.env.PUBLIC_PREVIEW;
+const ogImage = abs(`/og/${og}.png`);
+
+const orgId = abs('/#organization');
+const siteId = abs('/#website');
+const pageId = `${canonical}#webpage`;
+const trail = [{ name: 'Home', href: '/' }, ...crumbs];
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': orgId,
+    name: site.name,
+    legalName: site.legalName,
+    url: abs('/'),
+    logo: { '@type': 'ImageObject', url: abs('/icon-512.png'), width: 512, height: 512 },
+    description: site.description,
+    ...(site.email && { email: site.email }),
+    knowsAbout: site.knowsAbout,
+  },
+  {
+    '@type': 'WebSite',
+    '@id': siteId,
+    url: abs('/'),
+    name: site.name,
+    publisher: { '@id': orgId },
+    inLanguage: 'en-US',
+  },
+  {
+    '@type': pageType,
+    '@id': pageId,
+    url: canonical,
+    name: title,
+    description,
+    isPartOf: { '@id': siteId },
+    about: { '@id': orgId },
+    inLanguage: 'en-US',
+    primaryImageOfPage: { '@type': 'ImageObject', url: ogImage, width: 1200, height: 630 },
+    ...(crumbs.length && { breadcrumb: { '@id': `${canonical}#breadcrumb` } }),
+  },
+  ...(crumbs.length
+    ? [
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canonical}#breadcrumb`,
+          itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.href) })),
+        },
+      ]
+    : []),
+  ...schema,
+];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {hideFromSearch && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0a0c11" />
-    <meta name="color-scheme" content="dark" />
+    <meta
+      name="robots"
+      content={hideFromSearch ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta name="color-scheme" content="light" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {/* TBD: original 1200 × 630 share image at /og.png (spec page 11), then add og:image */}
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

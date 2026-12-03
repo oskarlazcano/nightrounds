@@ -1,45 +1,115 @@
 ---
 /**
- * Template for a service page: hero, labeled scope rows, primary action.
+ * Template for a service page: breadcrumbed hero, scope rows, review checklist,
+ * FAQ, related services and the primary action. Emits Service + FAQPage schema.
  * New service pages copy one of src/pages/services/* and change the props.
  */
 import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { faqSchema, type Faq as FaqItem } from '../data/faq';
+import { services, site, type ServiceSlug } from '../data/site';
 import Base from './Base.astro';
 
 interface Props {
+  slug: ServiceSlug;
   title: string;
   description: string;
   eyebrow: string;
   heading: string;
   lede: string;
+  serviceType: string;
   rows: { label: string; body: string }[];
-  action: { href: string; label: string; note?: string };
+  /** "What we look at" checklist; restates the scope in scannable form. */
+  checks: string[];
+  faqs: FaqItem[];
+  action: { href: string; label: string };
 }
 
-const { title, description, eyebrow, heading, lede, rows, action } = Astro.props;
+const { slug, title, description, eyebrow, heading, lede, serviceType, rows, checks, faqs, action } = Astro.props;
+const self = services.find((s) => s.slug === slug)!;
+const related = services.filter((s) => s.slug !== slug);
+const origin = Astro.site ?? new URL(site.origin);
+
+const serviceNode = {
+  '@type': 'Service',
+  '@id': new URL(`${self.href}#service`, origin).href,
+  name: self.name,
+  serviceType,
+  description,
+  url: new URL(self.href, origin).href,
+  provider: { '@id': new URL('/#organization', origin).href },
+  audience: { '@type': 'BusinessAudience', name: 'IT teams and IT service providers' },
+};
 ---
 
-<Base title={title} description={description}>
-  <PageHero eyebrow={eyebrow} title={heading} lede={lede}>
-    <a class="btn btn-primary" href={action.href}>{action.label}</a>
+<Base
+  title={title}
+  description={description}
+  crumbs={[
+    { name: 'Services', href: '/services/' },
+    { name: self.name, href: self.href },
+  ]}
+  schema={[serviceNode, faqSchema(faqs)]}
+  og={slug}
+>
+  <PageHero eyebrow={eyebrow} title={heading} lede={lede} crumbs={[{ name: 'Services', href: '/services/' }, { name: self.name, href: self.href }]}>
+    <a class="btn btn-primary" href={action.href}>{action.label} <Icon name="arrow" size={18} /></a>
     <a class="btn btn-secondary" href="/services/">All services</a>
   </PageHero>
 
-  <section class="section light">
+  <section class="section" aria-labelledby="scope-title">
+    <div class="wrap split">
+      <div class="sticky">
+        <span class="label">Scope</span>
+        <h2 id="scope-title">What a project looks like.</h2>
+        <aside class="checks" aria-labelledby="checks-title">
+          <h3 id="checks-title">What we look at</h3>
+          <ul>
+            {
+              checks.map((c) => (
+                <li>
+                  <Icon name="check" size={16} />
+                  {c}
+                </li>
+              ))
+            }
+          </ul>
+        </aside>
+      </div>
+      <div>
+        <dl class="rows">
+          {
+            rows.map((r, i) => (
+              <div class="row">
+                <dt>
+                  <span class="n">{String(i + 1).padStart(2, '0')}</span>
+                  {r.label}
+                </dt>
+                <dd>{r.body}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <slot />
+        <a class="btn btn-primary after" href={action.href}>{action.label} <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} title={`${self.name}: common questions`} />
+
+  <section class="section rule-top" aria-labelledby="related-title">
     <div class="wrap">
-      <dl class="rows">
-        {
-          rows.map((r) => (
-            <div class="row">
-              <dt>{r.label}</dt>
-              <dd>{r.body}</dd>
-            </div>
-          ))
-        }
-      </dl>
-      <slot />
-      {action.note && <p class="muted note">{action.note}</p>}
+      <div class="sec-head">
+        <span class="label">Related</span>
+        <h2 id="related-title">Other services</h2>
+      </div>
+      <ul class="related grid grid-2">
+        {related.map((s) => <li><ServiceCard service={s} index={services.indexOf(s)} /></li>)}
+      </ul>
     </div>
   </section>
 
@@ -47,32 +117,73 @@ const { title, description, eyebrow, heading, lede, rows, action } = Astro.props
 </Base>
 
 <style>
+  .checks {
+    margin-top: 28px;
+    padding: 22px 24px;
+    border-radius: var(--radius-lg);
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+  }
+  .checks h3 {
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+  .checks ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .checks li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: start;
+    font-size: 0.975rem;
+  }
+  .checks li :global(svg) {
+    margin-top: 5px;
+    color: var(--link);
+  }
   .rows {
     margin: 0;
-    display: grid;
-    gap: 0;
-    border-top: 1px solid var(--line-light);
+    border-top: 1px solid var(--line-strong);
   }
   .row {
     display: grid;
-    gap: 6px 40px;
-    padding: 24px 0;
-    border-bottom: 1px solid var(--line-light);
-  }
-  @media (min-width: 760px) {
-    .row {
-      grid-template-columns: 240px 1fr;
-    }
+    gap: 8px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line);
   }
   dt {
-    font-weight: 750;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    font-weight: 760;
+    font-size: 1.2rem;
+    letter-spacing: -0.015em;
+  }
+  .n {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--link);
   }
   dd {
     margin: 0;
-    max-width: 68ch;
+    max-width: 62ch;
+    color: var(--help);
   }
-  .note {
-    margin-top: 24px;
-    max-width: 68ch;
+  .after {
+    margin-top: 32px;
+  }
+  .related {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .related li {
+    display: grid;
   }
 </style>

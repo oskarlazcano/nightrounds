@@ -1,14 +1,23 @@
 ---
 import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import { faqs } from '../../data/faq';
 import { projectReviewHref } from '../../data/site';
 ---
 
 <ServiceLayout
-  title="Windows endpoint management and security with Intune | NightRounds"
-  description="Get your Windows devices under control. We review Intune enrollment, device configuration and update settings, then agree a change your team can test."
+  slug="endpoint"
+  title="Intune endpoint management & Windows security | NightRounds"
+  description="Get your Windows devices under control. We review Intune enrollment, configuration and update settings, then agree a pilot your team can test and roll back."
   eyebrow="Endpoint management & security"
   heading="Get your Windows devices under control."
   lede="When a laptop misses a policy, someone has to work out why. We review enrollment, device configuration and update settings in Intune, then agree on a change your team can test."
+  serviceType="Microsoft Intune endpoint management"
+  checks={[
+    'Intune enrollment for one agreed group of Windows devices',
+    'Device configuration policies and how they are assigned',
+    'Windows update settings',
+    'Gaps, priorities and exceptions, each with an owner',
+  ]}
   rows={[
     {
       label: 'First purchase',
@@ -23,5 +32,6 @@ import { projectReviewHref } from '../../data/site';
       body: 'We work through that provider.',
     },
   ]}
+  faqs={faqs.endpoint}
   action={{ href: projectReviewHref({ service: 'endpoint' }), label: 'Request a project review' }}
 />

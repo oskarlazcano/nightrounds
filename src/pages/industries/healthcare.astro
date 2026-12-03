@@ -1,40 +1,69 @@
 ---
 import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
 import PageHero from '../../components/PageHero.astro';
 import Base from '../../layouts/Base.astro';
 import { projectReviewHref } from '../../data/site';
+
+const needs = [
+  {
+    title: 'Shared workstations',
+    body: 'Review how shared Windows devices are enrolled and configured in Intune.',
+    href: '/services/endpoint-management/',
+    link: 'Endpoint management & security',
+    icon: 'laptop' as const,
+  },
+  {
+    title: 'Staff changes',
+    body: 'Trace onboarding and offboarding from request to approval and completion.',
+    href: '/services/identity-access/',
+    link: 'Identity & access',
+    icon: 'key' as const,
+  },
+  {
+    title: 'Request workflows',
+    body: 'Repair a Jira Cloud automation rule that routes approvals the wrong way.',
+    href: '/jira-repair/',
+    link: 'Jira workflow automation',
+    icon: 'flow' as const,
+  },
+];
 ---
 
 <Base
-  title="Microsoft 365 and Windows device handoffs for healthcare IT | NightRounds"
-  description="Shared workstations, shift changes and staff departures all need an accountable handoff. We help healthcare IT teams review Windows devices and Microsoft 365 access."
+  title="Healthcare IT: Intune & Microsoft 365 access | NightRounds"
+  description="Shared workstations, shift changes and staff departures need an accountable handoff. We help healthcare IT review Windows devices and Microsoft 365 access."
+  crumbs={[{ name: 'Healthcare', href: '/industries/healthcare/' }]}
+  og="healthcare"
 >
   <PageHero
     eyebrow="Healthcare"
     title="Keep the next IT handoff clear."
     lede="Shared workstations, shift changes and staff departures all need an accountable handoff. We help your IT team review Windows device settings and Microsoft 365 access, then document what changed."
+    crumbs={[{ name: 'Healthcare', href: '/industries/healthcare/' }]}
   >
-    <a class="btn btn-primary" href={projectReviewHref()}>Request a project review</a>
+    <a class="btn btn-primary" href={projectReviewHref()}>Request a project review <Icon name="arrow" size={18} /></a>
     <a class="btn btn-secondary" href="/partners/">For IT providers</a>
   </PageHero>
 
-  <section class="section light">
-    <div class="wrap grid grid-3">
-      <div class="panel">
-        <h2 class="h">Shared workstations</h2>
-        <p class="muted">Review how shared Windows devices are enrolled and configured in Intune.</p>
-        <a href="/services/endpoint-management/">Endpoint management &amp; security</a>
+  <section class="section" aria-labelledby="needs-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Where we help</span>
+        <h2 id="needs-title">Three handoffs care teams depend on.</h2>
       </div>
-      <div class="panel">
-        <h2 class="h">Staff changes</h2>
-        <p class="muted">Trace onboarding and offboarding from request to approval and completion.</p>
-        <a href="/services/identity-access/">Identity &amp; access</a>
-      </div>
-      <div class="panel">
-        <h2 class="h">Request workflows</h2>
-        <p class="muted">Repair a Jira Cloud automation rule that routes approvals the wrong way.</p>
-        <a href="/jira-repair/">Jira workflow automation</a>
-      </div>
+      <ul class="grid grid-3 needs">
+        {
+          needs.map((n) => (
+            <li class="panel">
+              <span class="icon"><Icon name={n.icon} size={24} /></span>
+              <h3>{n.title}</h3>
+              <p class="muted">{n.body}</p>
+              <a class="go" href={n.href}>{n.link} <Icon name="arrow" size={18} /></a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
@@ -42,13 +71,26 @@ import { projectReviewHref } from '../../data/site';
 </Base>
 
 <style>
-  .h {
-    font-size: 1.3rem;
+  .needs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
   }
-  .panel a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-weight: 700;
+  .needs li {
+    display: flex;
+    flex-direction: column;
+  }
+  .needs .go {
+    margin-top: auto;
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    background: var(--paper-3);
+    color: var(--link);
   }
 </style>

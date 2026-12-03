@@ -1,9 +1,30 @@
 ---
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
 import InquiryForm from '../components/InquiryForm.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { faqSchema, faqs } from '../data/faq';
+import { services, site } from '../data/site';
 import PageHero from '../components/PageHero.astro';
 import Base from '../layouts/Base.astro';
 
 // Fictional test tickets (spec page 5). Shown as HTML, not an image.
+const origin = Astro.site ?? new URL(site.origin);
+const crumbs = [
+  { name: 'Services', href: '/services/' },
+  { name: 'Jira workflow automation', href: '/jira-repair/' },
+];
+const serviceNode = {
+  '@type': 'Service',
+  '@id': new URL('/jira-repair/#service', origin).href,
+  name: 'Jira workflow automation',
+  serviceType: 'Jira Cloud automation rule repair',
+  url: new URL('/jira-repair/', origin).href,
+  provider: { '@id': new URL('/#organization', origin).href },
+  audience: { '@type': 'BusinessAudience', name: 'IT teams and Jira administrators' },
+};
+const related = services.filter((s) => s.slug !== 'jira');
+
 const tickets = [
   { id: 'J-01', case: 'Hardware request', result: 'The approval was routed to the requester’s manager once.' },
   { id: 'J-02', case: 'Manager missing', result: 'The ticket was flagged, entered the exception queue and requested zero approvals.' },
@@ -14,13 +35,17 @@ const tickets = [
 <Base
   title="Jira Cloud automation rule repair | NightRounds"
   description="Repair one Jira Cloud automation rule without giving us a login. We fix it from a sanitized copy and return a corrected rule, test results and rollback notes."
+  crumbs={crumbs}
+  schema={[serviceNode, faqSchema(faqs.jira)]}
+  og="jira"
 >
   <PageHero
     eyebrow="Jira workflow automation"
     title="Repair one Jira Cloud automation rule without giving us a login."
+    crumbs={crumbs}
     lede="Tell us what the rule should do and what happens instead. If we can reproduce the problem from a sanitized copy, we repair it in our lab. Your global Jira administrator tests and releases the change."
   >
-    <a class="btn btn-primary" href="#request">Request a Jira repair</a>
+    <a class="btn btn-primary" href="#request">Request a Jira repair <Icon name="arrow" size={18} /></a>
     <a class="btn btn-secondary" href="#sample-handoff">Read the sample handoff</a>
   </PageHero>
 
@@ -74,7 +99,9 @@ const tickets = [
     </div>
   </section>
 
-  <section class="section" id="request">
+  <Faq items={faqs.jira} title="Jira repair: common questions" />
+
+  <section class="section dark" id="request">
     <div class="wrap split">
       <div>
         <span class="eyebrow">Request</span>
@@ -84,9 +111,28 @@ const tickets = [
       <InquiryForm intent="jira" submitLabel="Request a Jira repair" />
     </div>
   </section>
+  <section class="section rule-top" aria-labelledby="related-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Related</span>
+        <h2 id="related-title">Other services</h2>
+      </div>
+      <ul class="related grid grid-2">
+        {related.map((s) => <li><ServiceCard service={s} index={services.indexOf(s)} /></li>)}
+      </ul>
+    </div>
+  </section>
 </Base>
 
 <style>
+  .related {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .related li {
+    display: grid;
+  }
   .sub {
     margin-top: 28px;
   }

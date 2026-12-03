@@ -1,0 +1,122 @@
+---
+/**
+ * Illustrative handoff record: shows the shape of what a project ends with
+ * (spec "How we work" steps). Clearly labeled as an illustration, not a client record.
+ */
+import Icon from './Icon.astro';
+
+const items = [
+  { field: 'Scope', value: 'Agreed in writing, with price and approver' },
+  { field: 'Pilot', value: 'Test group and change window approved by your admin' },
+  { field: 'Configuration', value: 'Documented as built' },
+  { field: 'Results', value: 'Pilot results and exceptions recorded' },
+  { field: 'Rollback', value: 'Steps your team can run without us' },
+];
+---
+
+<figure class="record" aria-labelledby="record-cap">
+  <div class="top">
+    <span class="ref">HANDOFF · EXAMPLE</span>
+    <span class="tag">Illustration</span>
+  </div>
+  <ul>
+    {
+      items.map((i) => (
+        <li>
+          <span class="tick" aria-hidden="true">
+            <Icon name="check" size={14} />
+          </span>
+          <span class="field">{i.field}</span>
+          <span class="value">{i.value}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <figcaption id="record-cap">What every project hands back to your administrator.</figcaption>
+</figure>
+
+<style>
+  .record {
+    margin: 0;
+    background: var(--paper-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow:
+      0 1px 0 var(--line),
+      0 30px 60px -36px rgb(18 21 27 / 0.55);
+    overflow: hidden;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-3);
+  }
+  .ref {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    color: var(--help);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 6px 20px;
+  }
+  li {
+    display: grid;
+    grid-template-columns: auto 7.5rem 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 13px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 0.95rem;
+  }
+  li:last-child {
+    border-bottom: 0;
+  }
+  .tick {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--paper-2);
+  }
+  .field {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--help);
+    padding-top: 2px;
+  }
+  figcaption {
+    padding: 14px 20px;
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+    color: var(--help);
+  }
+  @media (max-width: 480px) {
+    li {
+      grid-template-columns: auto 1fr;
+    }
+    .value {
+      grid-column: 2;
+    }
+  }
+</style>

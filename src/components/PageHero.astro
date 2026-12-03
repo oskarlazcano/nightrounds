@@ -1,15 +1,33 @@
 ---
+/** Inner-page hero with visible breadcrumbs (mirrors the BreadcrumbList schema in Base). */
+import type { Crumb } from '../layouts/Base.astro';
+
 interface Props {
   eyebrow?: string;
   title: string;
   lede?: string;
+  crumbs?: Crumb[];
 }
-const { eyebrow, title, lede } = Astro.props;
+const { eyebrow, title, lede, crumbs = [] } = Astro.props;
+const trail = [{ name: 'Home', href: '/' }, ...crumbs];
 ---
 
 <section class="page-hero">
   <div class="wrap">
-    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    {
+      crumbs.length > 0 && (
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <ol>
+            {trail.map((c, i) => (
+              <li>
+                {i === trail.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    {eyebrow && <span class="label">{eyebrow}</span>}
     <h1>{title}</h1>
     {lede && <p class="lede">{lede}</p>}
     <div class="actions"><slot /></div>
@@ -18,18 +36,64 @@ const { eyebrow, title, lede } = Astro.props;
 
 <style>
   .page-hero {
-    padding-block: clamp(44px, 7vw, 88px) clamp(36px, 5vw, 64px);
-    border-bottom: 1px solid var(--line-dark);
-    background: radial-gradient(48rem 24rem at 100% 0%, rgb(240 59 77 / 0.12), transparent 60%);
+    padding-block: clamp(28px, 5vw, 56px) clamp(44px, 7vw, 88px);
+    border-bottom: 1px solid var(--line);
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: -1px -1px;
+    position: relative;
+  }
+  .page-hero::before {
+    /* Fade the grid so the type stays dominant. */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, var(--paper) 35%, color-mix(in srgb, var(--paper) 70%, transparent));
+    pointer-events: none;
+  }
+  .wrap {
+    position: relative;
+  }
+  .crumbs ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 8px;
+    margin: 0 0 clamp(20px, 4vw, 40px);
+    padding: 0;
+    font-size: 0.9rem;
+  }
+  .crumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .crumbs li + li::before {
+    content: '/';
+    color: var(--line-strong);
+  }
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--help);
+  }
+  .crumbs [aria-current] {
+    color: var(--text);
+    font-weight: 650;
   }
   h1 {
-    max-width: 20ch;
+    max-width: 18ch;
+  }
+  .lede {
+    margin-bottom: 0;
   }
   .actions:not(:empty) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px 20px;
-    margin-top: 26px;
+    gap: 12px;
+    margin-top: 30px;
   }
 </style>

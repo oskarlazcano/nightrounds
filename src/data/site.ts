@@ -14,6 +14,17 @@ export const site = {
   description:
     'NightRounds helps IT teams and service providers manage Windows devices, tighten Microsoft 365 access, and automate employee onboarding and offboarding.',
 
+  /** Topics for Organization schema (search and answer engines). */
+  knowsAbout: [
+    'Microsoft 365',
+    'Microsoft Intune',
+    'Microsoft Entra ID',
+    'Conditional Access',
+    'Windows endpoint management',
+    'Employee onboarding and offboarding',
+    'Jira Cloud automation',
+  ],
+
   /** Monitored business email. Works independently of the forms (spec pages 7 to 9). */
   email: null as string | null,
 
@@ -80,13 +91,33 @@ export const nav = [
   { label: 'Contact', href: '/contact/' },
 ];
 
-export const footerNav = [
-  { label: 'Services', href: '/services/' },
-  { label: 'For IT providers', href: '/partners/' },
-  { label: 'Contact', href: '/contact/' },
-  { label: 'Privacy', href: '/privacy/' },
-  { label: 'Terms', href: '/terms/' },
-  { label: 'Accessibility', href: '/accessibility/' },
+export const footerGroups = [
+  {
+    title: 'Services',
+    links: [
+      { label: 'Endpoint management & security', href: '/services/endpoint-management/' },
+      { label: 'Identity & access', href: '/services/identity-access/' },
+      { label: 'Jira workflow automation', href: '/jira-repair/' },
+      { label: 'All services', href: '/services/' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'For IT providers', href: '/partners/' },
+      { label: 'Healthcare', href: '/industries/healthcare/' },
+      { label: 'About', href: '/about/' },
+      { label: 'Contact', href: '/contact/' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Privacy', href: '/privacy/' },
+      { label: 'Terms', href: '/terms/' },
+      { label: 'Accessibility', href: '/accessibility/' },
+    ],
+  },
 ];
 
 /** Project-review link, optionally preselecting an allowlisted value (no personal data in URLs). */

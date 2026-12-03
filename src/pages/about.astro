@@ -1,25 +1,95 @@
 ---
 import CtaBand from '../components/CtaBand.astro';
+import HandoffRecord from '../components/HandoffRecord.astro';
+import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import Base from '../layouts/Base.astro';
+import { services } from '../data/site';
+
+const principles = [
+  { title: 'Written scope first', body: 'Every project starts with a written scope: what we review, the price and who approves each change.' },
+  { title: 'Your admin approves', body: 'Your administrator approves the test group and change window and authorizes every production change.' },
+  { title: 'Evidence at the end', body: 'Each project ends with a handoff your administrator can verify: configuration, results, exceptions and rollback steps.' },
+];
 ---
 
 <Base
-  title="About NightRounds | Microsoft 365 and Jira projects"
+  title="About NightRounds | Microsoft 365, Intune & Jira projects"
   description="NightRounds helps IT teams and service providers manage Windows endpoints, Microsoft 365 access and employee changes, and repairs Jira workflows."
+  crumbs={[{ name: 'About', href: '/about/' }]}
+  og="about"
+  pageType="AboutPage"
 >
-  <PageHero eyebrow="About" title="A written handoff your IT team can verify." />
+  <PageHero eyebrow="About" title="A written handoff your IT team can verify." crumbs={[{ name: 'About', href: '/about/' }]} />
 
-  <section class="section light">
-    <div class="wrap prose">
-      <p class="lede">
-        NightRounds helps IT teams and service providers manage Windows endpoints, Microsoft 365 access and employee
-        changes. We also repair Jira workflows. Each project starts with a written scope and ends with a handoff your
-        administrator can verify.
-      </p>
-      <p><a href="/services/">See our services</a></p>
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <p class="lede">
+          NightRounds helps IT teams and service providers manage Windows endpoints, Microsoft 365 access and employee
+          changes. We also repair Jira workflows. Each project starts with a written scope and ends with a handoff your
+          administrator can verify.
+        </p>
+        <h2>What we work on</h2>
+        <ul class="svc">
+          {services.map((s) => <li><a class="go" href={s.href}>{s.name} <Icon name="arrow" size={18} /></a></li>)}
+        </ul>
+      </div>
+      <HandoffRecord />
+    </div>
+  </section>
+
+  <section class="section rule-top" aria-labelledby="principles-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">How we work</span>
+        <h2 id="principles-title">Three commitments on every project.</h2>
+      </div>
+      <ol class="grid grid-3 principles">
+        {
+          principles.map((p, i) => (
+            <li class="panel">
+              <span class="n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{p.title}</h3>
+              <p class="muted">{p.body}</p>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
 
   <CtaBand />
 </Base>
+
+<style>
+  .svc {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .svc li {
+    border-bottom: 1px solid var(--line);
+  }
+  .svc .go {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 56px;
+  }
+  .principles {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .principles p {
+    margin: 0;
+  }
+  .n {
+    display: block;
+    font-family: var(--mono);
+    font-weight: 600;
+    color: var(--link);
+    margin-bottom: 14px;
+  }
+</style>

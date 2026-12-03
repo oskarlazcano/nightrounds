@@ -1,81 +1,114 @@
 ---
+/** Numbered service row: one link, whole row clickable. Used on the homepage and service index. */
 import type { Service } from '../data/site';
 import Icon from './Icon.astro';
 
 interface Props {
   service: Service;
   index: number;
+  headingLevel?: 'h2' | 'h3';
 }
-const { service, index } = Astro.props;
+const { service, index, headingLevel: H = 'h3' } = Astro.props;
 ---
 
-<article class="card">
+<article class="row">
   <span class="num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-  <span class="icon"><Icon name={service.icon} size={26} /></span>
-  <div class="body">
-    <h3>{service.name}</h3>
-    <p class="muted">{service.problem}</p>
-    <a href={service.href}>{service.cta}<span class="sr-only">: {service.name}</span></a>
-  </div>
+  <span class="icon"><Icon name={service.icon} size={24} /></span>
+  <H class="name">{service.name}</H>
+  <p class="problem">{service.problem}</p>
+  <a class="go" href={service.href}>{service.cta}<span class="sr-only">: {service.name}</span><Icon name="arrow" size={18} /></a>
 </article>
 
 <style>
-  .card {
+  .row {
     position: relative;
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 6px 16px;
-    padding: 22px;
+    grid-template-areas:
+      'num icon'
+      'name name'
+      'problem problem'
+      'go go';
+    align-items: center;
+    gap: 6px 14px;
+    height: 100%;
+    padding: 22px 22px 14px;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
-    border: 1px solid var(--line-dark);
-    background: var(--ink-2);
+    transition: border-color 0.15s, box-shadow 0.15s, translate 0.15s;
   }
-  .card:hover {
-    border-color: var(--on-ink-muted);
+  .row:hover {
+    border-color: var(--text);
+    box-shadow: 0 18px 40px -28px rgb(18 21 27 / 0.45);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .row:hover {
+      translate: 0 -2px;
+    }
   }
   .num {
-    position: absolute;
-    top: 16px;
-    right: 18px;
+    grid-area: num;
+    font-family: var(--mono);
     font-size: 0.8125rem;
-    font-weight: 700;
-    color: var(--on-ink-muted);
-    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--help);
   }
   .icon {
+    grid-area: icon;
+    justify-self: end;
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border-radius: 12px;
-    background: var(--ink-3);
-    color: var(--coral);
+    background: var(--paper-3);
+    color: var(--link);
   }
-  h3 {
-    margin: 2px 0 6px;
-    padding-right: 28px;
+  .name {
+    grid-area: name;
+    font-size: 1.3rem;
+    margin: 10px 0 0;
   }
-  p {
-    margin: 0 0 10px;
+  .problem {
+    grid-area: problem;
+    margin: 0;
+    color: var(--help);
   }
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-weight: 700;
+  .go {
+    grid-area: go;
+    justify-self: start;
+    margin-top: 6px;
   }
-  /* Whole card clickable through its single link. */
-  a::after {
+  /* Phone: number and icon share the heading row so the first service fits the first screen. */
+  @media (max-width: 480px) {
+    .row {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        'name icon'
+        'problem problem'
+        'go go';
+      padding: 18px 18px 10px;
+    }
+    .num {
+      display: none;
+    }
+    .name {
+      margin: 0;
+    }
+  }
+  /* Whole row clickable through its single link. */
+  .go::after {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: inherit;
   }
-  a:focus-visible {
+  .go:focus-visible {
     outline: none;
   }
-  .card:has(a:focus-visible) {
-    outline: 3px solid var(--focus-dark);
+  .row:has(.go:focus-visible) {
+    outline: 3px solid var(--link);
     outline-offset: 3px;
   }
 </style>

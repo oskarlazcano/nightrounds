@@ -7,8 +7,11 @@ import Base from '../layouts/Base.astro';
 <Base
   title="Request a project review | NightRounds"
   description="Tell us what you need help with. Request a Microsoft 365 project review, a Jira repair or the private partner sample."
+  crumbs={[{ name: 'Contact', href: '/contact/' }]}
+  og="contact"
+  pageType="ContactPage"
 >
-  <PageHero eyebrow="Contact" title="Tell us what you need help with." />
+  <PageHero eyebrow="Contact" title="Tell us what you need help with." crumbs={[{ name: 'Contact', href: '/contact/' }]} />
 
   <section class="section" id="project-request">
     <div class="wrap split">

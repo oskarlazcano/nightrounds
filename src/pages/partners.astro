@@ -1,5 +1,8 @@
 ---
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
 import InquiryForm from '../components/InquiryForm.astro';
+import { faqSchema, faqs } from '../data/faq';
 import PageHero from '../components/PageHero.astro';
 import Base from '../layouts/Base.astro';
 import { projectReviewHref } from '../data/site';
@@ -13,15 +16,19 @@ const preview = [
 ---
 
 <Base
-  title="White-label Microsoft 365 projects for IT providers | NightRounds"
+  title="White-label Microsoft 365 projects for MSPs | NightRounds"
   description="Bring us a Windows device or identity project your team needs help delivering. You own the client relationship; we return a handoff your engineer can verify."
+  crumbs={[{ name: 'For IT providers', href: '/partners/' }]}
+  schema={[faqSchema(faqs.partners)]}
+  og="partners"
 >
   <PageHero
     eyebrow="For IT providers"
     title="Microsoft 365 delivery under your brand."
+    crumbs={[{ name: 'For IT providers', href: '/partners/' }]}
     lede="Bring us a Windows device or identity project that your team needs help delivering. We agree on scope, work through your authorized contacts and return a handoff your engineer can verify."
   >
-    <a class="btn btn-primary" href={projectReviewHref({ relationship: 'provider' })}>Discuss a partner project</a>
+    <a class="btn btn-primary" href={projectReviewHref({ relationship: 'provider' })}>Discuss a partner project <Icon name="arrow" size={18} /></a>
     <a class="btn btn-secondary" href="#request">Request the private sample</a>
   </PageHero>
 
@@ -80,7 +87,9 @@ const preview = [
     </div>
   </section>
 
-  <section class="section" id="request">
+  <Faq items={faqs.partners} title="Partner projects: common questions" />
+
+  <section class="section dark" id="request">
     <div class="wrap split">
       <div>
         <span class="eyebrow">Request</span>

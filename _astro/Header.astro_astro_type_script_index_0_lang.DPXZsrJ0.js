@@ -1,0 +1,1 @@
+var e=document.querySelector(`.site-header`),t=e.querySelector(`.menu-toggle`);function n(n){t.setAttribute(`aria-expanded`,String(n)),e.classList.toggle(`open`,n)}t.addEventListener(`click`,()=>n(t.getAttribute(`aria-expanded`)!==`true`)),document.addEventListener(`keydown`,r=>{r.key===`Escape`&&e.classList.contains(`open`)&&(n(!1),t.focus())});

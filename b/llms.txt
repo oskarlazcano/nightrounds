@@ -1,0 +1,23 @@
+# NightRounds
+
+> NightRounds helps IT teams and service providers manage Windows devices, tighten Microsoft 365 access, and automate employee onboarding and offboarding.
+
+Every project starts with a written scope and price, pilots changes only with the client administrator’s approval, and ends with a handoff: configuration, results, exceptions and rollback steps.
+
+## Services
+- [Endpoint management & security](https://nightrounds.example/services/endpoint-management/): Enroll and protect Windows devices with Intune.
+- [Identity & access](https://nightrounds.example/services/identity-access/): Manage sign-in, permissions and employee changes.
+- [Jira workflow automation](https://nightrounds.example/jira-repair/): Repair approval and routing rules.
+
+## Audiences
+- [For IT providers](https://nightrounds.example/partners/): white-label Microsoft 365 projects; the provider keeps the client relationship.
+- [Healthcare](https://nightrounds.example/industries/healthcare/): shared workstations, staff changes and request workflows.
+
+## Contact
+- [Request a project review](https://nightrounds.example/contact/)
+
+## FAQ
+- Who does NightRounds work with? IT teams and IT service providers that run Microsoft 365. We help manage Windows devices with Intune, tighten Microsoft 365 access in Entra ID, automate employee onboarding and offboarding, and repair Jira Cloud automation rules.
+- What happens after I request a project review? A reviewer reads your request and starts a scope conversation. We quote the paid work in writing after discovery. Nothing changes in your environment until your administrator approves it.
+- Who approves changes in our tenant? Your administrator. They approve the test group and change window before anything moves, and authorize every production change.
+- How is a project priced? We agree the scope, price and responsibilities in writing before work starts. Every quote is private and written for your project, so we do not publish a price list.
